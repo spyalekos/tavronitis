@@ -1,17 +1,12 @@
-name: Collect Weather Data & Deploy Pages
+name: Collect Weather Data
 
 on:
   schedule:
     - cron: '10,25,40,55 * * * *'
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - 'data/**'
   workflow_dispatch:
 
 concurrency:
-  group: pages
+  group: collect-weather
   cancel-in-progress: false
 
 jobs:
@@ -19,8 +14,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    outputs:
-      changed: ${{ steps.commit.outputs.changed }}
 
     steps:
       - name: Checkout repository
@@ -34,12 +27,10 @@ jobs:
           python-version: '3.12'
 
       - name: Collect, commit, and push updated data
-        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          changed="false"
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
@@ -48,14 +39,12 @@ jobs:
 
             if [ -z "$(git status --porcelain data/)" ]; then
               echo "No data changes to commit."
-              changed="false"
               break
             fi
 
             git add data/
             git commit -m "chore(data): update weather snapshot"
             if git push origin HEAD:main; then
-              changed="true"
               break
             fi
 
@@ -66,40 +55,3 @@ jobs:
             echo "Push conflict on attempt $attempt; retrying with fresh origin/main..."
             sleep 3
           done
-          echo "changed=${changed}" >> "$GITHUB_OUTPUT"
-
-  deploy:
-    needs: collect
-    if: ${{ vars.PAGES_ENABLED == 'true' && needs.collect.result == 'success' && (github.event_name != 'schedule' || needs.collect.outputs.changed == 'true') }}
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - name: Checkout latest main
-        uses: actions/checkout@v4
-        with:
-          ref: main
-
-      - name: Prepare static site bundle
-        run: |
-          mkdir -p _site
-          cp index.html styles.css app.js favicon.svg _site/
-          cp -r data _site/
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
