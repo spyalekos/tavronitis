@@ -2,22 +2,23 @@
   "days": [
     {
       "date": "2026-12-12",
-      "count": 3,
-      "temp_min": 13.4,
-      "temp_avg": 14.7,
+      "count": 4,
+      "temp_min": 12.9,
+      "temp_avg": 14.25,
       "temp_max": 15.6,
       "hum_min": 83.0,
-      "hum_avg": 84.33,
-      "hum_max": 86.0,
+      "hum_avg": 85.75,
+      "hum_max": 90.0,
       "ws_avg": 6.0,
       "ws_max": 9.0,
       "pres_min": 1008.2,
-      "pres_avg": 1008.27,
-      "pres_max": 1008.4,
+      "pres_avg": 1008.38,
+      "pres_max": 1008.7,
       "rain_total": 11.18,
       "wind_counts": {
         "ΝΔ": 2,
-        "Ν": 1
+        "Ν": 1,
+        "Β": 1
       }
     }
   ]
