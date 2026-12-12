@@ -2,7 +2,7 @@ name: Collect Weather Data & Deploy Pages
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '10,25,40,55 * * * *'
   push:
     branches:
       - main
@@ -25,29 +25,48 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Run weather data collector
-        run: python scripts/collect.py
-
-      - name: Commit and push updated data
+      - name: Collect, commit, and push updated data
         id: commit
         run: |
-          if [ -n "$(git status --porcelain data/)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          changed="false"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+
+            python scripts/collect.py
+
+            if [ -z "$(git status --porcelain data/)" ]; then
+              echo "No data changes to commit."
+              changed="false"
+              break
+            fi
+
             git add data/
             git commit -m "chore(data): update weather snapshot"
-            git pull --rebase origin main
-            git push origin main
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          fi
+            if git push origin HEAD:main; then
+              changed="true"
+              break
+            fi
+
+            if [ "$attempt" -eq 3 ]; then
+              echo "ERROR: Failed to push after 3 attempts." >&2
+              exit 1
+            fi
+            echo "Push conflict on attempt $attempt; retrying with fresh origin/main..."
+            sleep 3
+          done
+          echo "changed=${changed}" >> "$GITHUB_OUTPUT"
 
   deploy:
     needs: collect
@@ -64,6 +83,8 @@ jobs:
     steps:
       - name: Checkout latest main
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Prepare static site bundle
         run: |

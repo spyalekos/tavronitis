@@ -5,10 +5,12 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import http.client
 import io
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -199,18 +201,53 @@ def parse_timestamp(raw: str | None) -> str | None:
         return None
 
 
-def fetch_csv_text(url: str = CSV_URL, timeout: int = 25) -> str:
-    """Fetch CSV content from Google Sheets as UTF-8 text."""
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "TavronitisWeatherBot/1.0",
-            "Accept": "text/csv,text/plain;q=0.9,*/*;q=0.8",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        raw_bytes = resp.read()
-    return raw_bytes.decode("utf-8-sig")
+def fetch_csv_text(
+    url: str = CSV_URL,
+    timeout: int = 25,
+    retries: int = 3,
+    backoff: float = 3.0,
+) -> str:
+    """Fetch CSV content from Google Sheets as UTF-8 text with retry/backoff."""
+    last_exc: Exception | None = None
+    for attempt in range(1, retries + 1):
+        sep = "&" if "?" in url else "?"
+        attempt_url = f"{url}{sep}_t={int(time.time())}"
+        req = urllib.request.Request(
+            attempt_url,
+            headers={
+                "User-Agent": "TavronitisWeatherBot/1.0",
+                "Accept": "text/csv,text/plain;q=0.9,*/*;q=0.8",
+                "Cache-Control": "no-cache",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw_bytes = resp.read()
+            return raw_bytes.decode("utf-8-sig")
+        except urllib.error.HTTPError as exc:
+            if 400 <= exc.code < 500 and exc.code not in (408, 429):
+                raise
+            last_exc = exc
+        except (
+            urllib.error.URLError,
+            http.client.HTTPException,
+            TimeoutError,
+            OSError,
+            UnicodeDecodeError,
+        ) as exc:
+            last_exc = exc
+
+        if attempt < retries:
+            delay = backoff * attempt
+            print(
+                f"WARNING: Attempt {attempt}/{retries} to fetch CSV failed ({last_exc}); "
+                f"retrying in {delay:.1f}s...",
+                file=sys.stderr,
+            )
+            time.sleep(delay)
+
+    assert last_exc is not None
+    raise last_exc
 
 
 def parse_weather_csv(csv_text: str, collected_at: str | None = None) -> dict:
@@ -463,7 +500,13 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         csv_text = fetch_csv_text()
-    except (urllib.error.URLError, TimeoutError, UnicodeDecodeError) as exc:
+    except (
+        urllib.error.URLError,
+        http.client.HTTPException,
+        TimeoutError,
+        OSError,
+        UnicodeDecodeError,
+    ) as exc:
         print(f"ERROR: Failed to fetch Google Sheet CSV: {exc}", file=sys.stderr)
         return 1
 
