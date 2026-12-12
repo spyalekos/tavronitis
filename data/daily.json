@@ -1,0 +1,23 @@
+{
+  "days": [
+    {
+      "date": "2026-12-12",
+      "count": 1,
+      "temp_min": 15.1,
+      "temp_avg": 15.1,
+      "temp_max": 15.1,
+      "hum_min": 84.0,
+      "hum_avg": 84.0,
+      "hum_max": 84.0,
+      "ws_avg": 9.0,
+      "ws_max": 9.0,
+      "pres_min": 1008.4,
+      "pres_avg": 1008.4,
+      "pres_max": 1008.4,
+      "rain_total": 8.89,
+      "wind_counts": {
+        "ΝΔ": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Build / preview
+_site/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Agent instructions / handoff (τοπικά μόνο)
+CONTINUE.md
+all-skills.md
+AGENTS.md
+GEMINI.md
+.agents/
+CLAUDE.md
+COPILOT.md

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sun" x1="12" y1="8" x2="36" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="16" y1="26" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0f172a"/>
+  <circle cx="25" cy="24" r="11" fill="url(#sun)"/>
+  <g stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round">
+    <line x1="25" y1="7" x2="25" y2="10"/>
+    <line x1="12" y1="12" x2="14.5" y2="14.5"/>
+    <line x1="38" y1="12" x2="35.5" y2="14.5"/>
+    <line x1="8" y1="24" x2="11" y2="24"/>
+  </g>
+  <path d="M21 48h26a9 9 0 0 0 1.4-17.9A12 12 0 0 0 25.5 27 10.5 10.5 0 0 0 21 48Z" fill="url(#cloud)"/>
+</svg>

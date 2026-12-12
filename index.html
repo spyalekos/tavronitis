@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="el" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Μετεωρολογικός Σταθμός Ταυρωνίτη — Εσπερινό ΕΠΑΛ Πλατανιά</title>
+  <meta name="description" content="Ζωντανά μετεωρολογικά δεδομένα και ιστορικά διαγράμματα ανά ημέρα, εβδομάδα, μήνα και έτος από τον Μετεωρολογικό Σταθμό Ταυρωνίτη (Εσπερινό ΕΠΑΛ Πλατανιά).">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="16" cy="15" r="7" fill="#f59e0b"/>
+            <path d="M13 31h17a6 6 0 0 0 .9-11.9 8 8 0 0 0-15.3-2 7 7 0 0 0-2.6 13.9Z" fill="#0ea5e9"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Μετεωρολογικός Σταθμός Ταυρωνίτη</h1>
+          <p class="subtitle">
+            <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Εσπερινό ΕΠΑΛ Πλατανιά</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="live-pill" id="live-status" title="Τελευταία μέτρηση σταθμού">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="live-time-text">Φόρτωση...</span>
+        </div>
+        <button type="button" class="icon-btn" id="btn-refresh" title="Ανανέωση δεδομένων" aria-label="Ανανέωση δεδομένων">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"/>
+            <polyline points="1 20 1 14 7 14"/>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+          </svg>
+          <span class="btn-label">Ανανέωση</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-theme" title="Εναλλαγή θέματος" aria-label="Εναλλαγή φωτεινού/σκοτεινού θέματος">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Live KPI Cards -->
+    <section aria-labelledby="live-heading">
+      <div class="section-head">
+        <h2 id="live-heading">Τρέχουσες Συνθήκες</h2>
+        <span class="section-meta" id="live-source-meta">Πηγή: Google Sheets (15λεπτη καταγραφή)</span>
+      </div>
+
+      <div class="kpi-grid">
+        <!-- Temperature -->
+        <article class="kpi-card kpi-temp">
+          <div class="kpi-top">
+            <span class="kpi-label">Θερμοκρασία αέρα</span>
+            <span class="kpi-icon" aria-hidden="true">🌡️</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpi-temp">--</span>
+            <span class="kpi-unit">°C</span>
+          </div>
+          <div class="kpi-foot">
+            <span id="kpi-temp-minmax">Σήμερα: -- / --</span>
+            <span id="kpi-dewpoint" class="badge badge-neutral">Σημ. δρόσου: --</span>
+          </div>
+        </article>
+
+        <!-- Humidity -->
+        <article class="kpi-card kpi-hum">
+          <div class="kpi-top">
+            <span class="kpi-label">Υγρασία αέρα</span>
+            <span class="kpi-icon" aria-hidden="true">💧</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpi-hum">--</span>
+            <span class="kpi-unit">%</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="kpi-hum-bar" style="width: 0%"></div>
+          </div>
+          <div class="kpi-foot">
+            <span id="kpi-hum-comfort">--</span>
+          </div>
+        </article>
+
+        <!-- Wind -->
+        <article class="kpi-card kpi-wind">
+          <div class="kpi-top">
+            <span class="kpi-label">Άνεμος</span>
+            <span class="kpi-icon" aria-hidden="true">🌬️</span>
+          </div>
+          <div class="wind-body">
+            <div>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="kpi-ws">--</span>
+                <span class="kpi-unit">km/h</span>
+              </div>
+              <div class="kpi-foot wind-meta">
+                <span id="kpi-wd-text" class="badge badge-info">Διεύθυνση: --</span>
+                <span id="kpi-beaufort">--</span>
+              </div>
+            </div>
+            <div class="compass-wrap" title="Πυξίδα διεύθυνσης ανέμου">
+              <svg class="compass-svg" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="28" class="compass-ring"/>
+                <text x="32" y="12" text-anchor="middle" class="compass-cardinal">Β</text>
+                <text x="54" y="35" text-anchor="middle" class="compass-cardinal">Α</text>
+                <text x="32" y="57" text-anchor="middle" class="compass-cardinal">Ν</text>
+                <text x="10" y="35" text-anchor="middle" class="compass-cardinal">Δ</text>
+                <g id="compass-arrow" transform="rotate(0 32 32)">
+                  <polygon points="32,14 37,34 32,30 27,34" class="compass-needle-n"/>
+                  <polygon points="32,50 36,34 32,30 28,34" class="compass-needle-s"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pressure -->
+        <article class="kpi-card kpi-pres">
+          <div class="kpi-top">
+            <span class="kpi-label">Ατμοσφαιρική πίεση</span>
+            <span class="kpi-icon" aria-hidden="true">🧭</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpi-pres">--</span>
+            <span class="kpi-unit">hPa</span>
+          </div>
+          <div class="kpi-foot">
+            <span id="kpi-pres-trend" class="badge badge-neutral">Τάση: --</span>
+            <span id="kpi-pres-context">--</span>
+          </div>
+        </article>
+
+        <!-- Rain Day -->
+        <article class="kpi-card kpi-rain">
+          <div class="kpi-top">
+            <span class="kpi-label">Βροχή ημέρας</span>
+            <span class="kpi-icon" aria-hidden="true">🌧️</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpi-rday">--</span>
+            <span class="kpi-unit">mm</span>
+          </div>
+          <div class="kpi-foot">
+            <span id="kpi-rday-at">Τελευταία καταγραφή: --</span>
+          </div>
+        </article>
+
+        <!-- Rain 5m -->
+        <article class="kpi-card kpi-rain5">
+          <div class="kpi-top">
+            <span class="kpi-label">Βροχή 5-λέπτου</span>
+            <span class="kpi-icon" aria-hidden="true">🌦️</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpi-r5m">--</span>
+            <span class="kpi-unit">mm</span>
+          </div>
+          <div class="kpi-foot">
+            <span id="kpi-rain-intensity" class="badge badge-neutral">--</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Dynamic extra metrics if Google Sheet adds more rows -->
+      <div id="extra-metrics" class="extra-strip hidden" aria-live="polite"></div>
+    </section>
+
+    <!-- Period Toolbar -->
+    <section class="toolbar-card" aria-label="Επιλογή χρονικής περιόδου">
+      <div class="period-tabs" role="tablist" aria-label="Χρονική περίοδος">
+        <button type="button" role="tab" class="tab-btn active" data-period="day" aria-selected="true">Ημέρα</button>
+        <button type="button" role="tab" class="tab-btn" data-period="week" aria-selected="false">Εβδομάδα</button>
+        <button type="button" role="tab" class="tab-btn" data-period="month" aria-selected="false">Μήνας</button>
+        <button type="button" role="tab" class="tab-btn" data-period="year" aria-selected="false">Έτος</button>
+      </div>
+
+      <div class="date-nav">
+        <button type="button" class="nav-btn" id="btn-prev" aria-label="Προηγούμενη περίοδος">◀ Προηγ.</button>
+        <div class="date-picker-wrap">
+          <span id="period-label" class="period-label">--</span>
+          <input type="date" id="picker-day" class="date-input" aria-label="Επιλογή ημέρας">
+          <input type="month" id="picker-month" class="date-input hidden" aria-label="Επιλογή μήνα">
+          <select id="picker-year" class="date-input hidden" aria-label="Επιλογή έτους"></select>
+        </div>
+        <button type="button" class="nav-btn" id="btn-next" aria-label="Επόμενη περίοδος">Επόμ. ▶</button>
+        <button type="button" class="nav-btn nav-today" id="btn-today">Σήμερα</button>
+        <button type="button" class="nav-btn nav-export" id="btn-export" title="Λήψη δεδομένων περιόδου σε CSV">⬇ CSV</button>
+      </div>
+    </section>
+
+    <!-- Early History Notice -->
+    <div id="archive-notice" class="info-banner hidden" role="status">
+      <span aria-hidden="true">ℹ️</span>
+      <span id="archive-notice-text"></span>
+    </div>
+
+    <!-- Period Summary Strip -->
+    <section class="summary-strip" aria-label="Σύνοψη περιόδου">
+      <div class="summary-item">
+        <span class="summary-label">Θερμοκρασία (Ελάχ / Μέση / Μέγ)</span>
+        <strong class="summary-val" id="sum-temp">--</strong>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Μέση Υγρασία</span>
+        <strong class="summary-val" id="sum-hum">--</strong>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Μέγιστος Άνεμος &amp; Επικρ. Διεύθ.</span>
+        <strong class="summary-val" id="sum-wind">--</strong>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Συνολική Βροχή</span>
+        <strong class="summary-val" id="sum-rain">--</strong>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Εύρος Πίεσης</span>
+        <strong class="summary-val" id="sum-pres">--</strong>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Καταγραφές</span>
+        <strong class="summary-val" id="sum-count">--</strong>
+      </div>
+    </section>
+
+    <!-- Chart.js offline fallback banner -->
+    <div id="chartjs-fallback" class="info-banner hidden" role="alert">
+      <span>⚠️ Δεν ήταν δυνατή η φόρτωση της βιβλιοθήκης γραφημάτων. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο.</span>
+    </div>
+
+    <!-- Charts Grid -->
+    <section class="charts-grid" aria-label="Μετεωρολογικά διαγράμματα">
+      <article class="chart-card">
+        <div class="chart-head">
+          <h3>Θερμοκρασία αέρα (°C)</h3>
+          <span class="chart-sub" id="sub-temp">15λεπτες μετρήσεις</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="chart-temp"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-head">
+          <h3>Υγρασία αέρα (%)</h3>
+          <span class="chart-sub" id="sub-hum">15λεπτες μετρήσεις</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="chart-hum"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-head">
+          <h3>Ταχύτητα ανέμου (km/h)</h3>
+          <span class="chart-sub" id="sub-wind">15λεπτες μετρήσεις</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="chart-wind"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-head">
+          <h3>Ανεμολόγιο — Διεύθυνση ανέμου (%)</h3>
+          <span class="chart-sub" id="sub-windrose">Κατανομή συχνότητας</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="chart-windrose"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-head">
+          <h3>Ατμοσφαιρική πίεση (hPa)</h3>
+          <span class="chart-sub" id="sub-pres">15λεπτες μετρήσεις</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="chart-pres"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-head">
+          <h3>Βροχόπτωση (mm)</h3>
+          <span class="chart-sub" id="sub-rain">5-λέπτου &amp; ημέρας</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="chart-rain"></canvas>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Μετεωρολογικός Σταθμός Ταυρωνίτη</strong> • Εσπερινό ΕΠΑΛ Πλατανιά</p>
+      <p class="footer-links">
+        <span>Αυτόματη συλλογή ανά 15 λεπτά</span>
+        <span>•</span>
+        <a href="https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vRY1fAbkUurWjo8UC758G7hvw-0Dl9SEEEXZLDADJkW51VQQQMHEA6rx9rabnFE6ar3VZt3jJrnaGJe/pubhtml?gid=1608326416&single=true&widget=true&headers=false" target="_blank" rel="noopener noreferrer">Πηγή δεδομένων (Google Sheets)</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
