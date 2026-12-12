@@ -51,7 +51,7 @@ jobs:
 
   deploy:
     needs: collect
-    if: ${{ needs.collect.result == 'success' && (github.event_name != 'schedule' || needs.collect.outputs.changed == 'true') }}
+    if: ${{ vars.PAGES_ENABLED == 'true' && needs.collect.result == 'success' && (github.event_name != 'schedule' || needs.collect.outputs.changed == 'true') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

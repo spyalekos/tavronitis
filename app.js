@@ -344,7 +344,7 @@
 
     $("live-time-text").textContent = `Ενημέρωση: ${formatDisplayDateTime(snap.t)}`;
     $("live-source-meta").textContent = state.liveOverride && state.liveOverride.t === snap.t
-      ? "Ζωντανή λήψη από Google Sheets"
+      ? "Ζωντανή λήψη σταθμού"
       : "Αρχειοθετημένη λήψη (ανά 15')";
 
     $("kpi-temp").textContent = fmtNum(snap.temp, 1);
