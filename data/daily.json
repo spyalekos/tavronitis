@@ -44,6 +44,25 @@
         "ΒΔ": 3,
         "ΝΑ": 1
       }
+    },
+    {
+      "date": "2026-12-14",
+      "count": 1,
+      "temp_min": 7.8,
+      "temp_avg": 7.8,
+      "temp_max": 7.8,
+      "hum_min": 86.0,
+      "hum_avg": 86.0,
+      "hum_max": 86.0,
+      "ws_avg": 9.0,
+      "ws_max": 9.0,
+      "pres_min": 1020.9,
+      "pres_avg": 1020.9,
+      "pres_max": 1020.9,
+      "rain_total": 0.0,
+      "wind_counts": {
+        "Ν": 1
+      }
     }
   ]
 }
