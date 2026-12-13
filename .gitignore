@@ -22,3 +22,8 @@ GEMINI.md
 .agents/
 CLAUDE.md
 COPILOT.md
+
+# Local helper scripts & exports (τοπικά μόνο)
+*.bat
+setup-linux-updater.sh
+*.pdf

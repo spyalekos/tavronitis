@@ -419,9 +419,56 @@
   }
 
   // --- Dataset Builders per Period ---
+  function computeDayRainSeries(dayRecs, prevRec) {
+    const hasRday = dayRecs.some((r) => r.rday !== null && r.rday !== undefined);
+    if (hasRday) {
+      let prevVal = null;
+      const firstWithRday = dayRecs.find((r) => r.rday !== null && r.rday !== undefined);
+      if (prevRec && prevRec.rday !== null && prevRec.rday !== undefined && firstWithRday) {
+        const dtMs = new Date(firstWithRday.t).getTime() - new Date(prevRec.t).getTime();
+        if (Number.isFinite(dtMs) && dtMs >= 0 && dtMs <= 6 * 3600 * 1000) {
+          prevVal = Number(prevRec.rday);
+        }
+      }
+      let total = 0;
+      const series = dayRecs.map((r) => {
+        if (r.rday === null || r.rday === undefined) return Number(total.toFixed(2));
+        const cur = Number(r.rday);
+        if (prevVal === null) {
+          total += Math.max(0, cur);
+        } else if (cur >= prevVal - 1e-6) {
+          total += Math.max(0, cur - prevVal);
+        } else {
+          total += Math.max(0, cur);
+        }
+        prevVal = cur;
+        return Number(total.toFixed(2));
+      });
+      return { series, total: Number(total.toFixed(2)) };
+    }
+    const r5ms = dayRecs.map((r) => r.r5m).filter((v) => v !== null && v !== undefined);
+    if (r5ms.length) {
+      let running = 0;
+      const series = dayRecs.map((r) => {
+        running += Number(r.r5m || 0);
+        return Number(running.toFixed(2));
+      });
+      return { series, total: Number(running.toFixed(2)) };
+    }
+    return { series: dayRecs.map(() => null), total: null };
+  }
+
   async function buildDayDataset(ymd) {
-    const recs = mergeLiveIntoRecords(await loadMonth(ymd.slice(0, 7)))
-      .filter((r) => r.t.startsWith(ymd));
+    const prevYmd = addDays(ymd, -1);
+    const monthsToLoad = [...new Set([prevYmd.slice(0, 7), ymd.slice(0, 7)])];
+    const loaded = [];
+    for (const m of monthsToLoad) {
+      loaded.push(...(await loadMonth(m)));
+    }
+    const mergedAll = mergeLiveIntoRecords(loaded);
+    const recs = mergedAll.filter((r) => r.t.startsWith(ymd));
+    const prevDayRecs = mergedAll.filter((r) => r.t.startsWith(prevYmd) && r.rday !== null && r.rday !== undefined);
+    const prevRec = prevDayRecs.length ? prevDayRecs[prevDayRecs.length - 1] : null;
 
     const labels = recs.map((r) => r.t.slice(11, 16));
     const windCounts = {};
@@ -433,10 +480,7 @@
     const hums = recs.map((r) => r.hum).filter((v) => v !== null);
     const winds = recs.map((r) => r.ws).filter((v) => v !== null);
     const press = recs.map((r) => r.pres).filter((v) => v !== null);
-    const rdays = recs.map((r) => r.rday).filter((v) => v !== null);
-    const r5ms = recs.map((r) => r.r5m).filter((v) => v !== null);
-
-    const rainTotal = rdays.length ? Math.max(...rdays) : (r5ms.length ? r5ms.reduce((a, b) => a + b, 0) : null);
+    const { series: dayRainSeries, total: rainTotal } = computeDayRainSeries(recs, prevRec);
 
     return {
       mode: "day",
@@ -448,7 +492,7 @@
       presSeries: [{ label: "Πίεση (hPa)", data: recs.map((r) => r.pres), color: "#8b5cf6", fill: false }],
       rainLabels: labels,
       rainBars: { label: "Βροχή 5-λέπτου (mm)", data: recs.map((r) => r.r5m) },
-      rainLine: { label: "Συνολική βροχή ημέρας (mm)", data: recs.map((r) => r.rday) },
+      rainLine: { label: "Συνολική βροχή ημέρας (mm)", data: dayRainSeries },
       windCounts,
       summary: {
         tempMin: temps.length ? Math.min(...temps) : null,
@@ -468,13 +512,15 @@
 
   async function buildWeekDataset(ymd) {
     const mon = getMondayOfWeek(ymd);
+    const prevSun = addDays(mon, -1);
     const sun = addDays(mon, 6);
-    const monthsToLoad = [...new Set([mon.slice(0, 7), sun.slice(0, 7)])];
+    const monthsToLoad = [...new Set([prevSun.slice(0, 7), mon.slice(0, 7), sun.slice(0, 7)])];
     const allRecs = [];
     for (const m of monthsToLoad) {
       allRecs.push(...(await loadMonth(m)));
     }
-    const merged = mergeLiveIntoRecords(allRecs).filter((r) => {
+    const mergedWithPrev = mergeLiveIntoRecords(allRecs);
+    const merged = mergedWithPrev.filter((r) => {
       const d = r.t.slice(0, 10);
       return d >= mon && d <= sun;
     });
@@ -505,11 +551,12 @@
     const rainDailyVals = [];
     for (let i = 0; i < 7; i += 1) {
       const d = addDays(mon, i);
+      const prevD = addDays(d, -1);
       rainLabels.push(`${d.slice(8, 10)}/${d.slice(5, 7)}`);
       const dayRecs = merged.filter((r) => r.t.startsWith(d));
-      const rdays = dayRecs.map((r) => r.rday).filter((v) => v !== null);
-      const r5ms = dayRecs.map((r) => r.r5m).filter((v) => v !== null);
-      rainDailyVals.push(rdays.length ? Math.max(...rdays) : (r5ms.length ? r5ms.reduce((a, b) => a + b, 0) : 0));
+      const prevDayRecs = mergedWithPrev.filter((r) => r.t.startsWith(prevD) && r.rday !== null && r.rday !== undefined);
+      const prevRec = prevDayRecs.length ? prevDayRecs[prevDayRecs.length - 1] : null;
+      rainDailyVals.push(computeDayRainSeries(dayRecs, prevRec).total ?? 0);
     }
 
     const windCounts = {};

@@ -377,6 +377,38 @@ def _stats(values: list[float]) -> tuple[float | None, float | None, float | Non
     return round(min(values), 2), round(sum(values) / len(values), 2), round(max(values), 2)
 
 
+def _compute_day_rain(recs: list[dict], prev_rec: dict | None) -> float | None:
+    """Compute true calendar-day rainfall (mm), handling 00:00 UTC station counter resets."""
+    rday_points = [(r["t"], r["rday"]) for r in recs if r.get("rday") is not None]
+    if rday_points:
+        prev_val: float | None = None
+        if prev_rec is not None and prev_rec.get("rday") is not None:
+            try:
+                t_prev = dt.datetime.fromisoformat(prev_rec["t"])
+                t_first = dt.datetime.fromisoformat(rday_points[0][0])
+                if 0 <= (t_first - t_prev).total_seconds() <= 6 * 3600:
+                    prev_val = float(prev_rec["rday"])
+            except ValueError:
+                prev_val = None
+
+        total = 0.0
+        for _, val in rday_points:
+            cur = float(val)
+            if prev_val is None:
+                total += max(0.0, cur)
+            elif cur >= prev_val - 1e-6:
+                total += max(0.0, cur - prev_val)
+            else:
+                total += max(0.0, cur)
+            prev_val = cur
+        return round(total, 2)
+
+    r5ms = [float(r["r5m"]) for r in recs if r.get("r5m") is not None]
+    if r5ms:
+        return round(sum(r5ms), 2)
+    return None
+
+
 def recompute_daily_summaries(months_dir: Path) -> tuple[list[dict], list[str], int, str | None, str | None]:
     """Recompute daily summaries deterministically from all monthly archive files."""
     month_files = sorted(months_dir.glob("*.json"))
@@ -400,14 +432,13 @@ def recompute_daily_summaries(months_dir: Path) -> tuple[list[dict], list[str], 
         by_day.setdefault(day_key, []).append(rec)
 
     daily_list: list[dict] = []
+    prev_day_last_rec: dict | None = None
     for day_key in sorted(by_day.keys()):
         recs = by_day[day_key]
         temps = [r["temp"] for r in recs if r.get("temp") is not None]
         hums = [r["hum"] for r in recs if r.get("hum") is not None]
         winds = [r["ws"] for r in recs if r.get("ws") is not None]
         press = [r["pres"] for r in recs if r.get("pres") is not None]
-        rdays = [r["rday"] for r in recs if r.get("rday") is not None]
-        r5ms = [r["r5m"] for r in recs if r.get("r5m") is not None]
 
         wind_counts: dict[str, int] = {}
         for r in recs:
@@ -419,13 +450,11 @@ def recompute_daily_summaries(months_dir: Path) -> tuple[list[dict], list[str], 
         h_min, h_avg, h_max = _stats(hums)
         _, w_avg, w_max = _stats(winds)
         p_min, p_avg, p_max = _stats(press)
+        rain_total = _compute_day_rain(recs, prev_day_last_rec)
 
-        if rdays:
-            rain_total = round(max(rdays), 2)
-        elif r5ms:
-            rain_total = round(sum(r5ms), 2)
-        else:
-            rain_total = None
+        rday_recs = [r for r in recs if r.get("rday") is not None]
+        if rday_recs:
+            prev_day_last_rec = rday_recs[-1]
 
         daily_list.append(
             {
