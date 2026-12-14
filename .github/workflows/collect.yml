@@ -89,6 +89,7 @@ jobs:
       group: pages
       cancel-in-progress: false
     permissions:
+      actions: read
       pages: write
       id-token: write
     environment:
@@ -97,59 +98,41 @@ jobs:
 
     steps:
       - name: Wait for Pages artifact indexing
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import base64, json, os, time, urllib.request
+          import json, os, time, urllib.request
 
-          token = os.environ.get("ACTIONS_RUNTIME_TOKEN", "")
-          results_url = os.environ.get("ACTIONS_RESULTS_URL", "")
-          if not token or not results_url:
-              time.sleep(4)
-              raise SystemExit(0)
-
-          try:
-              payload_b64 = token.split(".")[1]
-              payload_b64 += "=" * (-len(payload_b64) % 4)
-              claims = json.loads(base64.urlsafe_b64decode(payload_b64))
-              run_backend_id = None
-              for scope in claims.get("scp", "").split():
-                  if scope.startswith("Actions.Results:"):
-                      parts = scope.split(":")
-                      if len(parts) >= 2:
-                          run_backend_id = parts[1]
-                          break
-          except Exception as exc:
-              print(f"Notice: could not parse runtime token ({exc}); waiting 5s fallback.")
-              time.sleep(5)
-              raise SystemExit(0)
-
-          if not run_backend_id:
-              time.sleep(5)
-              raise SystemExit(0)
-
-          endpoint = results_url.rstrip("/") + "/twirp/github.actions.results.api.v1.ArtifactService/ListArtifacts"
-          body = json.dumps({"workflow_run_backend_id": run_backend_id}).encode("utf-8")
+          repo = os.environ["GITHUB_REPOSITORY"]
+          run_id = os.environ["GITHUB_RUN_ID"]
+          token = os.environ["GH_TOKEN"]
+          url = f"https://api.github.com/repos/{repo}/actions/runs/{run_id}/artifacts"
 
           for attempt in range(1, 13):
               try:
                   req = urllib.request.Request(
-                      endpoint,
-                      data=body,
+                      url,
                       headers={
                           "Authorization": f"Bearer {token}",
-                          "Content-Type": "application/json",
+                          "Accept": "application/vnd.github+json",
+                          "X-GitHub-Api-Version": "2022-11-28",
+                          "User-Agent": "tavronitis-pages-check",
                       },
-                      method="POST",
                   )
                   with urllib.request.urlopen(req, timeout=10) as resp:
                       data = json.loads(resp.read().decode("utf-8"))
-                  names = [a.get("name") for a in data.get("artifacts", [])]
-                  if "github-pages" in names:
-                      print(f"Artifact 'github-pages' confirmed indexed on attempt {attempt}.")
+                  artifacts = [
+                      a for a in data.get("artifacts", [])
+                      if a.get("name") == "github-pages" and not a.get("expired", False)
+                  ]
+                  if artifacts:
+                      print(f"Artifact 'github-pages' (id={artifacts[0].get('id')}) indexed on attempt {attempt}.")
+                      time.sleep(2)
                       raise SystemExit(0)
-                  print(f"Attempt {attempt}/12: artifact not indexed yet (found={names}); waiting 2.5s...")
+                  print(f"Attempt {attempt}/12: artifact not indexed yet; waiting 2.5s...")
               except Exception as exc:
-                  print(f"Attempt {attempt}/12: ListArtifacts check notice ({exc}); waiting 2.5s...")
+                  print(f"Attempt {attempt}/12: artifact API check notice ({exc}); waiting 2.5s...")
               time.sleep(2.5)
           PY
 
