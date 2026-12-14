@@ -5,35 +5,36 @@ on:
     - cron: '3,18,33,48 * * * *'
   workflow_dispatch:
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
-
-concurrency:
-  group: collect-weather
-  cancel-in-progress: false
-
 jobs:
   collect:
     runs-on: ubuntu-latest
+    concurrency:
+      group: collect-weather
+      cancel-in-progress: false
     permissions:
       contents: write
+      pages: read
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: main
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
       - name: Collect, commit, and push updated data
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          changed="false"
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
@@ -42,12 +43,14 @@ jobs:
 
             if [ -z "$(git status --porcelain data/)" ]; then
               echo "No data changes to commit."
+              changed="false"
               break
             fi
 
             git add data/
             git commit -m "chore(data): update weather snapshot"
             if git push origin HEAD:main; then
+              changed="true"
               break
             fi
 
@@ -58,3 +61,98 @@ jobs:
             echo "Push conflict on attempt $attempt; retrying with fresh origin/main..."
             sleep 3
           done
+          echo "changed=${changed}" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare static site bundle
+        if: ${{ vars.PAGES_ENABLED == 'true' && steps.commit.outputs.changed == 'true' }}
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp index.html styles.css app.js favicon.svg _site/
+          cp -r data _site/
+
+      - name: Configure GitHub Pages
+        if: ${{ vars.PAGES_ENABLED == 'true' && steps.commit.outputs.changed == 'true' }}
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        if: ${{ vars.PAGES_ENABLED == 'true' && steps.commit.outputs.changed == 'true' }}
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: collect
+    if: ${{ vars.PAGES_ENABLED == 'true' && needs.collect.result == 'success' && needs.collect.outputs.changed == 'true' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Wait for Pages artifact indexing
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, time, urllib.request
+
+          token = os.environ.get("ACTIONS_RUNTIME_TOKEN", "")
+          results_url = os.environ.get("ACTIONS_RESULTS_URL", "")
+          if not token or not results_url:
+              time.sleep(4)
+              raise SystemExit(0)
+
+          try:
+              payload_b64 = token.split(".")[1]
+              payload_b64 += "=" * (-len(payload_b64) % 4)
+              claims = json.loads(base64.urlsafe_b64decode(payload_b64))
+              run_backend_id = None
+              for scope in claims.get("scp", "").split():
+                  if scope.startswith("Actions.Results:"):
+                      parts = scope.split(":")
+                      if len(parts) >= 2:
+                          run_backend_id = parts[1]
+                          break
+          except Exception as exc:
+              print(f"Notice: could not parse runtime token ({exc}); waiting 5s fallback.")
+              time.sleep(5)
+              raise SystemExit(0)
+
+          if not run_backend_id:
+              time.sleep(5)
+              raise SystemExit(0)
+
+          endpoint = results_url.rstrip("/") + "/twirp/github.actions.results.api.v1.ArtifactService/ListArtifacts"
+          body = json.dumps({"workflow_run_backend_id": run_backend_id}).encode("utf-8")
+
+          for attempt in range(1, 13):
+              try:
+                  req = urllib.request.Request(
+                      endpoint,
+                      data=body,
+                      headers={
+                          "Authorization": f"Bearer {token}",
+                          "Content-Type": "application/json",
+                      },
+                      method="POST",
+                  )
+                  with urllib.request.urlopen(req, timeout=10) as resp:
+                      data = json.loads(resp.read().decode("utf-8"))
+                  names = [a.get("name") for a in data.get("artifacts", [])]
+                  if "github-pages" in names:
+                      print(f"Artifact 'github-pages' confirmed indexed on attempt {attempt}.")
+                      raise SystemExit(0)
+                  print(f"Attempt {attempt}/12: artifact not indexed yet (found={names}); waiting 2.5s...")
+              except Exception as exc:
+                  print(f"Attempt {attempt}/12: ListArtifacts check notice ({exc}); waiting 2.5s...")
+              time.sleep(2.5)
+          PY
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
