@@ -34,8 +34,6 @@
     daily: [],
     monthCache: new Map(),
     charts: {},
-    currentExportRows: [],
-    currentExportHeaders: [],
   };
 
   // --- Utilities ---
@@ -505,8 +503,6 @@
         presMax: press.length ? Math.max(...press) : null,
         count: recs.length,
       },
-      exportHeaders: ["Ημερομηνία/Ώρα", "Θερμοκρασία (°C)", "Υγρασία (%)", "Άνεμος (km/h)", "Διεύθυνση", "Πίεση (hPa)", "Βροχή ημέρας (mm)", "Βροχή 5-λέπτου (mm)"],
-      exportRows: recs.map((r) => [r.t, r.temp ?? "", r.hum ?? "", r.ws ?? "", r.wd ?? "", r.pres ?? "", r.rday ?? "", r.r5m ?? ""]),
     };
   }
 
@@ -592,8 +588,6 @@
         presMax: press.length ? Math.max(...press) : null,
         count: merged.length,
       },
-      exportHeaders: ["Ημερομηνία/Ώρα", "Θερμοκρασία (°C)", "Υγρασία (%)", "Άνεμος (km/h)", "Διεύθυνση", "Πίεση (hPa)", "Βροχή ημέρας (mm)", "Βροχή 5-λέπτου (mm)"],
-      exportRows: merged.map((r) => [r.t, r.temp ?? "", r.hum ?? "", r.ws ?? "", r.wd ?? "", r.pres ?? "", r.rday ?? "", r.r5m ?? ""]),
     };
   }
 
@@ -654,8 +648,6 @@
         presMax: pMaxs.length ? Math.max(...pMaxs) : null,
         count: days.reduce((a, d) => a + (d.count || 0), 0),
       },
-      exportHeaders: ["Ημερομηνία", "Ελάχ. Θερμ.", "Μέση Θερμ.", "Μέγ. Θερμ.", "Μέση Υγρ.", "Μέσος Άνεμος", "Μέγ. Άνεμος", "Μέση Πίεση", "Βροχή (mm)", "Μετρήσεις"],
-      exportRows: days.map((d) => [d.date, d.temp_min ?? "", d.temp_avg ?? "", d.temp_max ?? "", d.hum_avg ?? "", d.ws_avg ?? "", d.ws_max ?? "", d.pres_avg ?? "", d.rain_total ?? "", d.count]),
     };
   }
 
@@ -730,18 +722,6 @@
         presMax: pMaxs.length ? Math.max(...pMaxs) : null,
         count: days.reduce((a, d) => a + (d.count || 0), 0),
       },
-      exportHeaders: ["Μήνας", "Ελάχ. Θερμ.", "Μέση Θερμ.", "Μέγ. Θερμ.", "Μέση Υγρ.", "Μέσος Άνεμος", "Μέγ. Άνεμος", "Μέση Πίεση", "Βροχή (mm)"],
-      exportRows: buckets.map((b, i) => [
-        `${yearStr}-${String(i + 1).padStart(2, "0")}`,
-        minField(b, "temp_min") ?? "",
-        avgField(b, "temp_avg") ?? "",
-        maxField(b, "temp_max") ?? "",
-        avgField(b, "hum_avg") ?? "",
-        avgField(b, "ws_avg") ?? "",
-        maxField(b, "ws_max") ?? "",
-        avgField(b, "pres_avg") ?? "",
-        sumField(b, "rain_total") ?? "",
-      ]),
     };
   }
 
@@ -925,9 +905,6 @@
     $("sub-wind").textContent = dataset.subtitle;
     $("sub-pres").textContent = dataset.subtitle;
     $("sub-rain").textContent = dataset.mode === "day" ? "5-λέπτου & ημέρας" : "Αθροιστική βροχόπτωση";
-
-    state.currentExportHeaders = dataset.exportHeaders;
-    state.currentExportRows = dataset.exportRows;
   }
 
   function syncToolbarInputs() {
@@ -1011,27 +988,6 @@
     } else {
       notice.classList.add("hidden");
     }
-  }
-
-  function exportCurrentCsv() {
-    if (!state.currentExportRows.length) return;
-    const escapeCell = (c) => {
-      const s = String(c);
-      return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-    };
-    const lines = [
-      state.currentExportHeaders.map(escapeCell).join(","),
-      ...state.currentExportRows.map((row) => row.map(escapeCell).join(",")),
-    ];
-    const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `tavronitis-${state.period}-${state.anchorDate}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
   }
 
   function stepAnchor(direction) {
@@ -1131,7 +1087,6 @@
       }
     });
 
-    $("btn-export").addEventListener("click", exportCurrentCsv);
     $("btn-theme").addEventListener("click", toggleTheme);
 
     $("btn-refresh").addEventListener("click", async () => {
