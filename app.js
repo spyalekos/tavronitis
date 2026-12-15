@@ -342,7 +342,7 @@
 
     $("live-time-text").textContent = `Ενημέρωση: ${formatDisplayDateTime(snap.t)}`;
     $("live-source-meta").textContent = state.liveOverride && state.liveOverride.t === snap.t
-      ? "Ζωντανά μετεωρολογικά δεδομένα"
+      ? `Ζωντανά μετεωρολογικά δεδομένα · ${snap.t ? snap.t.slice(11, 16) : "--:--"}`
       : "Αρχειοθετημένη λήψη (ανά 15')";
 
     $("kpi-temp").textContent = fmtNum(snap.temp, 1);
