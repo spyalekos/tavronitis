@@ -4,6 +4,94 @@
   const _u = [50,21,28,31,5,71,171,164,246,246,195,212,128,210,211,172,173,189,189,241,133,130,153,212,113,121,98,114,127,65,95,91,95,36,60,60,121,57,75,14,93,75,208,198,205,205,177,146,220,227,225,142,160,140,182,176,183,156,130,160,148,106,52,70,89,22,29,23,113,10,44,61,37,116,80,35,2,76,47,198,207,212,192,197,234,233,245,255,136,162,135,226,239,179,189,162,171,76,64,74,87,43,86,83,11,75,33,37,32,19,25,85,11,3,75,41,220,249,167,241,232,219,222,214,249,143,169,252,170,148,138,208,145,148,96,54,35,47,16,31,29,7,10,119,123,103,126,44,15,3,19,23,231,180,228,229,235,192,138,220,207,181,184,186,162,224,135,152,132];
   const CSV_URL = _u.map((b, i) => String.fromCharCode(b ^ ((0x5A + i * 7) & 0xFF))).join("");
 
+  const I18N = {
+    el: {
+      title: "Μετεωρολογικός Σταθμός Ταυρωνίτη — Εσπερινό ΕΠΑΛ Πλατανιά",
+      h1: "Μετεωρολογικός Σταθμός Ταυρωνίτη",
+      subtitle: "Εσπερινό ΕΠΑΛ Πλατανιά",
+      refresh: "Ανανέωση",
+      langBtn: "EN",
+      updated: "Ενημέρωση",
+      liveData: "Ζωντανά μετεωρολογικά δεδομένα",
+      archivedData: "Αρχειοθετημένη λήψη (ανά 15')",
+      dewPoint: "Σημ. δρόσου",
+      today: "Σήμερα",
+      kpis: ["Θερμοκρασία", "Υγρασία", "Άνεμος", "Βαρόμετρο", "Βροχόπτωση", "Ηλιακή Ακτινοβολία"],
+      periods: { day: "Ημέρα", week: "Εβδομάδα", month: "Μήνας", year: "Έτος" },
+      charts: [
+        "Θερμοκρασία (°C)",
+        "Σχετική Υγρασία (%)",
+        "Άνεμος & Ριπές (km/h)",
+        "Βαρομετρική Πίεση (hPa)",
+        "Βροχόπτωση (mm)",
+        "Ηλιακή Ακτινοβολία (W/m²)",
+      ],
+    },
+    en: {
+      title: "Tavronitis Weather Station — Evening EPAL of Platanias",
+      h1: "Tavronitis Weather Station",
+      subtitle: "Evening Vocational High School of Platanias",
+      refresh: "Refresh",
+      langBtn: "EL",
+      updated: "Updated",
+      liveData: "Live weather data",
+      archivedData: "Archived snapshot (15m)",
+      dewPoint: "Dew point",
+      today: "Today",
+      kpis: ["Temperature", "Humidity", "Wind", "Barometer", "Rainfall", "Solar Radiation"],
+      periods: { day: "Day", week: "Week", month: "Month", year: "Year" },
+      charts: [
+        "Temperature (°C)",
+        "Relative Humidity (%)",
+        "Wind & Gusts (km/h)",
+        "Barometric Pressure (hPa)",
+        "Rainfall (mm)",
+        "Solar Radiation (W/m²)",
+      ],
+    },
+  };
+
+  let currentLang = localStorage.getItem("tavronitis_lang") || "el";
+  function tr(key) {
+    return (I18N[currentLang] && I18N[currentLang][key]) || I18N.el[key] || key;
+  }
+
+  function applyStaticLanguage() {
+    const dict = I18N[currentLang] || I18N.el;
+    document.documentElement.lang = currentLang;
+    document.title = dict.title;
+    const h1 = document.querySelector("h1");
+    if (h1) h1.textContent = dict.h1;
+    const sub = document.querySelector(".subtitle span");
+    if (sub) sub.textContent = dict.subtitle;
+    const refLbl = document.querySelector("#btn-refresh .btn-label");
+    if (refLbl) refLbl.textContent = dict.refresh;
+    const langLbl = document.getElementById("lang-label");
+    if (langLbl) langLbl.textContent = dict.langBtn;
+    document.querySelectorAll(".kpi-label").forEach((el, i) => {
+      if (dict.kpis[i]) el.textContent = dict.kpis[i];
+    });
+    document.querySelectorAll(".period-tab").forEach((el) => {
+      const p = el.dataset.period;
+      if (p && dict.periods[p]) el.textContent = dict.periods[p];
+    });
+    document.querySelectorAll(".chart-card h2").forEach((el, i) => {
+      if (dict.charts[i]) el.textContent = dict.charts[i];
+    });
+  }
+
+  function initLanguage() {
+    applyStaticLanguage();
+  }
+
+  async function toggleLanguage() {
+    currentLang = currentLang === "el" ? "en" : "el";
+    localStorage.setItem("tavronitis_lang", currentLang);
+    applyStaticLanguage();
+    await renderLiveCards();
+    await renderActivePeriod();
+  }
+
   const COMPASS_16 = [
     "Β", "ΒΒΑ", "ΒΑ", "ΑΒΑ", "Α", "ΑΝΑ", "ΝΑ", "ΝΝΑ",
     "Ν", "ΝΝΔ", "ΝΔ", "ΔΝΔ", "Δ", "ΔΒΔ", "ΒΔ", "ΒΒΔ",
@@ -340,14 +428,14 @@
     const snap = getEffectiveLatest();
     if (!snap) return;
 
-    $("live-time-text").textContent = `Ενημέρωση: ${formatDisplayDateTime(snap.t)}`;
+    $("live-time-text").textContent = `${tr("updated")}: ${formatDisplayDateTime(snap.t)}`;
     $("live-source-meta").textContent = state.liveOverride && state.liveOverride.t === snap.t
-      ? `Ζωντανά μετεωρολογικά δεδομένα · ${snap.t ? snap.t.slice(11, 16) : "--:--"}`
-      : "Αρχειοθετημένη λήψη (ανά 15')";
+      ? `${tr("liveData")} · ${snap.t ? snap.t.slice(11, 16) : "--:--"}`
+      : tr("archivedData");
 
     $("kpi-temp").textContent = fmtNum(snap.temp, 1);
     const dp = dewPoint(snap.temp, snap.hum);
-    $("kpi-dewpoint").textContent = `Σημ. δρόσου: ${dp !== null ? `${fmtNum(dp, 1)} °C` : "--"}`;
+    $("kpi-dewpoint").textContent = `${tr("dewPoint")}: ${dp !== null ? `${fmtNum(dp, 1)} °C` : "--"}`;
 
     // Today's min/max from today's month records
     const todayYmd = snap.t ? snap.t.slice(0, 10) : todayAthensYMD();
@@ -355,9 +443,9 @@
     const todayRecs = mergeLiveIntoRecords(todayMonth).filter((r) => r.t.startsWith(todayYmd));
     const tempsToday = todayRecs.map((r) => r.temp).filter((v) => v !== null && v !== undefined);
     if (tempsToday.length) {
-      $("kpi-temp-minmax").textContent = `Σήμερα: ${fmtNum(Math.min(...tempsToday), 1)}° / ${fmtNum(Math.max(...tempsToday), 1)}°`;
+      $("kpi-temp-minmax").textContent = `${tr("today")}: ${fmtNum(Math.min(...tempsToday), 1)}° / ${fmtNum(Math.max(...tempsToday), 1)}°`;
     } else {
-      $("kpi-temp-minmax").textContent = "Σήμερα: -- / --";
+      $("kpi-temp-minmax").textContent = `${tr("today")}: -- / --`;
     }
 
     $("kpi-hum").textContent = fmtNum(snap.hum, 0);
@@ -1087,6 +1175,7 @@
       }
     });
 
+    $("btn-lang").addEventListener("click", toggleLanguage);
     $("btn-theme").addEventListener("click", toggleTheme);
 
     $("btn-refresh").addEventListener("click", async () => {
@@ -1099,6 +1188,7 @@
 
   document.addEventListener("DOMContentLoaded", async () => {
     initTheme();
+    initLanguage();
     bindEvents();
     await loadAllData();
 
