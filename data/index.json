@@ -1,14 +1,13 @@
 {
   "station": {
     "name": "Μετεωρολογικός Σταθμός Ταυρωνίτη",
-    "subtitle": "Εσπερινό ΕΠΑΛ Πλατανιά",
-    "source_csv_url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRY1fAbkUurWjo8UC758G7hvw-0Dl9SEEEXZLDADJkW51VQQQMHEA6rx9rabnFE6ar3VZt3jJrnaGJe/pub?gid=1608326416&single=true&output=csv"
+    "subtitle": "Εσπερινό ΕΠΑΛ Πλατανιά"
   },
-  "updated_at": "2026-12-15T21:33:22+02:00",
+  "updated_at": "2026-12-15T21:48:28+02:00",
   "months": [
     "2026-12"
   ],
-  "total_records": 291,
+  "total_records": 292,
   "first_t": "2026-12-12T12:52:21+02:00",
-  "last_t": "2026-12-15T21:33:22+02:00"
+  "last_t": "2026-12-15T21:48:28+02:00"
 }
