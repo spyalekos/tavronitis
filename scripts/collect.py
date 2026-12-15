@@ -16,16 +16,11 @@ import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-CSV_URL = (
-    "https://docs.google.com/spreadsheets/d/e/"
-    "2PACX-1vRY1fAbkUurWjo8UC758G7hvw-0Dl9SEEEXZLDADJkW51VQQQMHEA6rx9rabnFE6ar3VZt3jJrnaGJe/"
-    "pub?gid=1608326416&single=true&output=csv"
-)
+CSV_URL = os.environ.get("CSV_URL", "")
 
 STATION_META = {
     "name": "Μετεωρολογικός Σταθμός Ταυρωνίτη",
     "subtitle": "Εσπερινό ΕΠΑΛ Πλατανιά",
-    "source_csv_url": CSV_URL,
 }
 
 COMPASS_DEGREES: dict[str, float] = {
