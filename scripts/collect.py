@@ -12,6 +12,7 @@ import re
 import sys
 import time
 import urllib.error
+import os
 import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
