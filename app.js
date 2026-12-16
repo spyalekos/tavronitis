@@ -17,6 +17,9 @@
       dewPoint: "Σημ. δρόσου",
       today: "Σήμερα",
       kpis: ["Θερμοκρασία", "Υγρασία", "Άνεμος", "Βαρόμετρο", "Βροχόπτωση", "Ηλιακή Ακτινοβολία"],
+      liveHeading: "Τρέχουσες Συνθήκες",
+      historyHeading: "Ιστορικό & Διαγράμματα",
+      footerSource: "Πηγή δεδομένων: Εσπερινό ΕΠΑΛ Πλατανιά",
       periods: { day: "Ημέρα", week: "Εβδομάδα", month: "Μήνας", year: "Έτος" },
       charts: [
         "Θερμοκρασία (°C)",
@@ -39,6 +42,9 @@
       dewPoint: "Dew point",
       today: "Today",
       kpis: ["Temperature", "Humidity", "Wind", "Barometer", "Rainfall", "Solar Radiation"],
+      liveHeading: "Current Conditions",
+      historyHeading: "History & Charts",
+      footerSource: "Data source: Evening EPAL of Platanias",
       periods: { day: "Day", week: "Week", month: "Month", year: "Year" },
       charts: [
         "Temperature (°C)",
@@ -68,6 +74,12 @@
     if (refLbl) refLbl.textContent = dict.refresh;
     const langLbl = document.getElementById("lang-label");
     if (langLbl) langLbl.textContent = dict.langBtn;
+    const liveH = document.getElementById("live-heading");
+    if (liveH) liveH.textContent = dict.liveHeading;
+    const histH = document.querySelectorAll(".section-header h2")[1];
+    if (histH) histH.textContent = dict.historyHeading;
+    const footA = document.querySelector("footer a");
+    if (footA) footA.textContent = dict.footerSource;
     document.querySelectorAll(".kpi-label").forEach((el, i) => {
       if (dict.kpis[i]) el.textContent = dict.kpis[i];
     });
@@ -75,7 +87,7 @@
       const p = el.dataset.period;
       if (p && dict.periods[p]) el.textContent = dict.periods[p];
     });
-    document.querySelectorAll(".chart-card h2").forEach((el, i) => {
+    document.querySelectorAll(".chart-card h3, .chart-card h2").forEach((el, i) => {
       if (dict.charts[i]) el.textContent = dict.charts[i];
     });
   }
@@ -129,7 +141,7 @@
 
   function fmtNum(val, digits = 1) {
     if (val === null || val === undefined || Number.isNaN(val)) return "--";
-    return Number(val).toLocaleString("el-GR", {
+    return Number(val).toLocaleString(currentLang === "en" ? "en-GB" : "el-GR", {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
     });
@@ -154,7 +166,7 @@
     if (!iso) return "--";
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return iso;
-    return d.toLocaleString("el-GR", {
+    return d.toLocaleString(currentLang === "en" ? "en-GB" : "el-GR", {
       timeZone: "Europe/Athens",
       day: "2-digit",
       month: "2-digit",
