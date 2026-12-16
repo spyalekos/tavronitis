@@ -95,22 +95,22 @@
     },
     {
       "date": "2026-12-16",
-      "count": 11,
+      "count": 12,
       "temp_min": 10.6,
-      "temp_avg": 12.25,
+      "temp_avg": 12.31,
       "temp_max": 12.9,
       "hum_min": 60.0,
-      "hum_avg": 68.91,
+      "hum_avg": 68.33,
       "hum_max": 76.0,
-      "ws_avg": 30.55,
+      "ws_avg": 29.92,
       "ws_max": 40.0,
       "pres_min": 1019.6,
-      "pres_avg": 1019.95,
-      "pres_max": 1020.4,
+      "pres_avg": 1020.0,
+      "pres_max": 1020.5,
       "rain_total": 1.52,
       "wind_counts": {
         "Β": 7,
-        "ΒΑ": 4
+        "ΒΑ": 5
       }
     }
   ]
