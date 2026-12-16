@@ -22,39 +22,39 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>Μετεωρολογικός Σταθμός Ταυρωνίτη</h1>
+          <h1 data-i18n="stationName">Μετεωρολογικός Σταθμός Ταυρωνίτη</h1>
           <p class="subtitle">
             <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
               <circle cx="12" cy="10" r="3"/>
             </svg>
-            <span>Εσπερινό ΕΠΑΛ Πλατανιά</span>
+            <span data-i18n="schoolName">Εσπερινό ΕΠΑΛ Πλατανιά</span>
           </p>
         </div>
       </div>
 
       <div class="header-actions">
-        <div class="live-pill" id="live-status" title="Τελευταία μέτρηση σταθμού">
+        <div class="live-pill" id="live-status" title="Τελευταία μέτρηση σταθμού" data-i18n-title="liveStatusTitle">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span id="live-time-text">Φόρτωση...</span>
+          <span id="live-time-text" data-i18n="loading">Φόρτωση...</span>
         </div>
-        <button type="button" class="icon-btn" id="btn-refresh" title="Ανανέωση δεδομένων" aria-label="Ανανέωση δεδομένων">
+        <button type="button" class="icon-btn" id="btn-refresh" title="Ανανέωση δεδομένων" aria-label="Ανανέωση δεδομένων" data-i18n-title="refreshTitle" data-i18n-aria="refreshTitle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="23 4 23 10 17 10"/>
             <polyline points="1 20 1 14 7 14"/>
             <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
           </svg>
-          <span class="btn-label">Ανανέωση</span>
+          <span class="btn-label" data-i18n="refresh">Ανανέωση</span>
         </button>
-        <button type="button" class="icon-btn" id="btn-lang" title="Switch language (EL / EN)" aria-label="Εναλλαγή γλώσσας">
+        <button type="button" class="icon-btn" id="btn-lang" title="Switch language (EL / EN)" aria-label="Εναλλαγή γλώσσας" data-i18n-title="langTitle" data-i18n-aria="langTitle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"/>
             <line x1="2" y1="12" x2="22" y2="12"/>
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
           </svg>
-          <span class="btn-label" id="lang-label">EN</span>
+          <span class="btn-label" id="lang-label" data-i18n="langBtn">EN</span>
         </button>
-        <button type="button" class="icon-btn" id="btn-theme" title="Εναλλαγή θέματος" aria-label="Εναλλαγή φωτεινού/σκοτεινού θέματος">
+        <button type="button" class="icon-btn" id="btn-theme" title="Εναλλαγή θέματος" aria-label="Εναλλαγή φωτεινού/σκοτεινού θέματος" data-i18n-title="themeTitle" data-i18n-aria="themeAria">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"/>
             <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
@@ -74,15 +74,15 @@
     <!-- Live KPI Cards -->
     <section aria-labelledby="live-heading">
       <div class="section-head">
-        <h2 id="live-heading">Τρέχουσες Συνθήκες</h2>
-        <span class="section-meta" id="live-source-meta">Πηγή: Εσπερινό ΕΠΑΛ Πλατανιά (15λεπτη καταγραφή)</span>
+        <h2 id="live-heading" data-i18n="liveHeading">Τρέχουσες Συνθήκες</h2>
+        <span class="section-meta" id="live-source-meta" data-i18n="liveSourceDefault">Πηγή: Εσπερινό ΕΠΑΛ Πλατανιά (15λεπτη καταγραφή)</span>
       </div>
 
       <div class="kpi-grid">
         <!-- Temperature -->
         <article class="kpi-card kpi-temp">
           <div class="kpi-top">
-            <span class="kpi-label">Θερμοκρασία αέρα</span>
+            <span class="kpi-label" data-i18n="kpiTemp">Θερμοκρασία αέρα</span>
             <span class="kpi-icon" aria-hidden="true">🌡️</span>
           </div>
           <div class="kpi-value-row">
@@ -98,7 +98,7 @@
         <!-- Humidity -->
         <article class="kpi-card kpi-hum">
           <div class="kpi-top">
-            <span class="kpi-label">Υγρασία αέρα</span>
+            <span class="kpi-label" data-i18n="kpiHum">Υγρασία αέρα</span>
             <span class="kpi-icon" aria-hidden="true">💧</span>
           </div>
           <div class="kpi-value-row">
@@ -116,7 +116,7 @@
         <!-- Wind -->
         <article class="kpi-card kpi-wind">
           <div class="kpi-top">
-            <span class="kpi-label">Άνεμος</span>
+            <span class="kpi-label" data-i18n="kpiWind">Άνεμος</span>
             <span class="kpi-icon" aria-hidden="true">🌬️</span>
           </div>
           <div class="wind-body">
@@ -130,13 +130,13 @@
                 <span id="kpi-beaufort">--</span>
               </div>
             </div>
-            <div class="compass-wrap" title="Πυξίδα διεύθυνσης ανέμου">
+            <div class="compass-wrap" title="Πυξίδα διεύθυνσης ανέμου" data-i18n-title="compassTitle">
               <svg class="compass-svg" viewBox="0 0 64 64" aria-hidden="true">
                 <circle cx="32" cy="32" r="28" class="compass-ring"/>
-                <text x="32" y="12" text-anchor="middle" class="compass-cardinal">Β</text>
-                <text x="54" y="35" text-anchor="middle" class="compass-cardinal">Α</text>
-                <text x="32" y="57" text-anchor="middle" class="compass-cardinal">Ν</text>
-                <text x="10" y="35" text-anchor="middle" class="compass-cardinal">Δ</text>
+                <text x="32" y="12" text-anchor="middle" class="compass-cardinal" data-i18n="compassN">Β</text>
+                <text x="54" y="35" text-anchor="middle" class="compass-cardinal" data-i18n="compassE">Α</text>
+                <text x="32" y="57" text-anchor="middle" class="compass-cardinal" data-i18n="compassS">Ν</text>
+                <text x="10" y="35" text-anchor="middle" class="compass-cardinal" data-i18n="compassW">Δ</text>
                 <g id="compass-arrow" transform="rotate(0 32 32)">
                   <polygon points="32,14 37,34 32,30 27,34" class="compass-needle-n"/>
                   <polygon points="32,50 36,34 32,30 28,34" class="compass-needle-s"/>
@@ -149,7 +149,7 @@
         <!-- Pressure -->
         <article class="kpi-card kpi-pres">
           <div class="kpi-top">
-            <span class="kpi-label">Ατμοσφαιρική πίεση</span>
+            <span class="kpi-label" data-i18n="kpiPres">Ατμοσφαιρική πίεση</span>
             <span class="kpi-icon" aria-hidden="true">🧭</span>
           </div>
           <div class="kpi-value-row">
@@ -165,7 +165,7 @@
         <!-- Rain Day -->
         <article class="kpi-card kpi-rain">
           <div class="kpi-top">
-            <span class="kpi-label">Βροχή ημέρας</span>
+            <span class="kpi-label" data-i18n="kpiRday">Βροχή ημέρας</span>
             <span class="kpi-icon" aria-hidden="true">🌧️</span>
           </div>
           <div class="kpi-value-row">
@@ -180,7 +180,7 @@
         <!-- Rain 5m -->
         <article class="kpi-card kpi-rain5">
           <div class="kpi-top">
-            <span class="kpi-label">Βροχή 5-λέπτου</span>
+            <span class="kpi-label" data-i18n="kpiR5m">Βροχή 5-λέπτου</span>
             <span class="kpi-icon" aria-hidden="true">🌦️</span>
           </div>
           <div class="kpi-value-row">
@@ -198,24 +198,24 @@
     </section>
 
     <!-- Period Toolbar -->
-    <section class="toolbar-card" aria-label="Επιλογή χρονικής περιόδου">
-      <div class="period-tabs" role="tablist" aria-label="Χρονική περίοδος">
-        <button type="button" role="tab" class="tab-btn active" data-period="day" aria-selected="true">Ημέρα</button>
-        <button type="button" role="tab" class="tab-btn" data-period="week" aria-selected="false">Εβδομάδα</button>
-        <button type="button" role="tab" class="tab-btn" data-period="month" aria-selected="false">Μήνας</button>
-        <button type="button" role="tab" class="tab-btn" data-period="year" aria-selected="false">Έτος</button>
+    <section class="toolbar-card" aria-label="Επιλογή χρονικής περιόδου" data-i18n-aria="periodToolbarAria">
+      <div class="period-tabs" role="tablist" aria-label="Χρονική περίοδος" data-i18n-aria="periodTabsAria">
+        <button type="button" role="tab" class="tab-btn active" data-period="day" aria-selected="true" data-i18n="tabDay">Ημέρα</button>
+        <button type="button" role="tab" class="tab-btn" data-period="week" aria-selected="false" data-i18n="tabWeek">Εβδομάδα</button>
+        <button type="button" role="tab" class="tab-btn" data-period="month" aria-selected="false" data-i18n="tabMonth">Μήνας</button>
+        <button type="button" role="tab" class="tab-btn" data-period="year" aria-selected="false" data-i18n="tabYear">Έτος</button>
       </div>
 
       <div class="date-nav">
-        <button type="button" class="nav-btn" id="btn-prev" aria-label="Προηγούμενη περίοδος">◀ Προηγ.</button>
+        <button type="button" class="nav-btn" id="btn-prev" aria-label="Προηγούμενη περίοδος" data-i18n="prev" data-i18n-aria="prevAria">◀ Προηγ.</button>
         <div class="date-picker-wrap">
           <span id="period-label" class="period-label">--</span>
-          <input type="date" id="picker-day" class="date-input" aria-label="Επιλογή ημέρας">
-          <input type="month" id="picker-month" class="date-input hidden" aria-label="Επιλογή μήνα">
-          <select id="picker-year" class="date-input hidden" aria-label="Επιλογή έτους"></select>
+          <input type="date" id="picker-day" class="date-input" aria-label="Επιλογή ημέρας" data-i18n-aria="pickDayAria">
+          <input type="month" id="picker-month" class="date-input hidden" aria-label="Επιλογή μήνα" data-i18n-aria="pickMonthAria">
+          <select id="picker-year" class="date-input hidden" aria-label="Επιλογή έτους" data-i18n-aria="pickYearAria"></select>
         </div>
-        <button type="button" class="nav-btn" id="btn-next" aria-label="Επόμενη περίοδος">Επόμ. ▶</button>
-        <button type="button" class="nav-btn nav-today" id="btn-today">Σήμερα</button>
+        <button type="button" class="nav-btn" id="btn-next" aria-label="Επόμενη περίοδος" data-i18n="next" data-i18n-aria="nextAria">Επόμ. ▶</button>
+        <button type="button" class="nav-btn nav-today" id="btn-today" data-i18n="todayBtn">Σήμερα</button>
       </div>
     </section>
 
@@ -226,43 +226,43 @@
     </div>
 
     <!-- Period Summary Strip -->
-    <section class="summary-strip" aria-label="Σύνοψη περιόδου">
+    <section class="summary-strip" aria-label="Σύνοψη περιόδου" data-i18n-aria="summaryAria">
       <div class="summary-item">
-        <span class="summary-label">Θερμοκρασία (Ελάχ / Μέση / Μέγ)</span>
+        <span class="summary-label" data-i18n="sumTemp">Θερμοκρασία (Ελάχ / Μέση / Μέγ)</span>
         <strong class="summary-val" id="sum-temp">--</strong>
       </div>
       <div class="summary-item">
-        <span class="summary-label">Μέση Υγρασία</span>
+        <span class="summary-label" data-i18n="sumHum">Μέση Υγρασία</span>
         <strong class="summary-val" id="sum-hum">--</strong>
       </div>
       <div class="summary-item">
-        <span class="summary-label">Μέγιστος Άνεμος &amp; Επικρ. Διεύθ.</span>
+        <span class="summary-label" data-i18n="sumWind">Μέγιστος Άνεμος &amp; Επικρ. Διεύθ.</span>
         <strong class="summary-val" id="sum-wind">--</strong>
       </div>
       <div class="summary-item">
-        <span class="summary-label">Συνολική Βροχή</span>
+        <span class="summary-label" data-i18n="sumRain">Συνολική Βροχή</span>
         <strong class="summary-val" id="sum-rain">--</strong>
       </div>
       <div class="summary-item">
-        <span class="summary-label">Εύρος Πίεσης</span>
+        <span class="summary-label" data-i18n="sumPres">Εύρος Πίεσης</span>
         <strong class="summary-val" id="sum-pres">--</strong>
       </div>
       <div class="summary-item">
-        <span class="summary-label">Καταγραφές</span>
+        <span class="summary-label" data-i18n="sumCount">Καταγραφές</span>
         <strong class="summary-val" id="sum-count">--</strong>
       </div>
     </section>
 
     <!-- Chart.js offline fallback banner -->
     <div id="chartjs-fallback" class="info-banner hidden" role="alert">
-      <span>⚠️ Δεν ήταν δυνατή η φόρτωση της βιβλιοθήκης γραφημάτων. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο.</span>
+      <span data-i18n="chartjsFallback">⚠️ Δεν ήταν δυνατή η φόρτωση της βιβλιοθήκης γραφημάτων. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο.</span>
     </div>
 
     <!-- Charts Grid -->
-    <section class="charts-grid" aria-label="Μετεωρολογικά διαγράμματα">
+    <section class="charts-grid" aria-label="Μετεωρολογικά διαγράμματα" data-i18n-aria="chartsAria">
       <article class="chart-card">
         <div class="chart-head">
-          <h3>Θερμοκρασία αέρα (°C)</h3>
+          <h3 data-i18n="chTemp">Θερμοκρασία αέρα (°C)</h3>
           <span class="chart-sub" id="sub-temp">15λεπτες μετρήσεις</span>
         </div>
         <div class="chart-box">
@@ -272,7 +272,7 @@
 
       <article class="chart-card">
         <div class="chart-head">
-          <h3>Υγρασία αέρα (%)</h3>
+          <h3 data-i18n="chHum">Υγρασία αέρα (%)</h3>
           <span class="chart-sub" id="sub-hum">15λεπτες μετρήσεις</span>
         </div>
         <div class="chart-box">
@@ -282,7 +282,7 @@
 
       <article class="chart-card">
         <div class="chart-head">
-          <h3>Ταχύτητα ανέμου (km/h)</h3>
+          <h3 data-i18n="chWind">Ταχύτητα ανέμου (km/h)</h3>
           <span class="chart-sub" id="sub-wind">15λεπτες μετρήσεις</span>
         </div>
         <div class="chart-box">
@@ -292,8 +292,8 @@
 
       <article class="chart-card">
         <div class="chart-head">
-          <h3>Ανεμολόγιο — Διεύθυνση ανέμου (%)</h3>
-          <span class="chart-sub" id="sub-windrose">Κατανομή συχνότητας</span>
+          <h3 data-i18n="chWindrose">Ανεμολόγιο — Διεύθυνση ανέμου (%)</h3>
+          <span class="chart-sub" id="sub-windrose" data-i18n="subWindrose">Κατανομή συχνότητας</span>
         </div>
         <div class="chart-box">
           <canvas id="chart-windrose"></canvas>
@@ -302,7 +302,7 @@
 
       <article class="chart-card">
         <div class="chart-head">
-          <h3>Ατμοσφαιρική πίεση (hPa)</h3>
+          <h3 data-i18n="chPres">Ατμοσφαιρική πίεση (hPa)</h3>
           <span class="chart-sub" id="sub-pres">15λεπτες μετρήσεις</span>
         </div>
         <div class="chart-box">
@@ -312,7 +312,7 @@
 
       <article class="chart-card">
         <div class="chart-head">
-          <h3>Βροχόπτωση (mm)</h3>
+          <h3 data-i18n="chRain">Βροχόπτωση (mm)</h3>
           <span class="chart-sub" id="sub-rain">5-λέπτου &amp; ημέρας</span>
         </div>
         <div class="chart-box">
@@ -324,11 +324,11 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>Μετεωρολογικός Σταθμός Ταυρωνίτη</strong> • Εσπερινό ΕΠΑΛ Πλατανιά</p>
+      <p><strong data-i18n="stationName">Μετεωρολογικός Σταθμός Ταυρωνίτη</strong> • <span data-i18n="schoolName">Εσπερινό ΕΠΑΛ Πλατανιά</span></p>
       <p class="footer-links">
-        <span>Αυτόματη συλλογή ανά 15 λεπτά</span>
+        <span data-i18n="footerAuto">Αυτόματη συλλογή ανά 15 λεπτά</span>
         <span>•</span>
-        <a href="https://esper-epal-platania.blogspot.com/" target="_blank" rel="noopener noreferrer">Πηγή δεδομένων: Εσπερινό ΕΠΑΛ Πλατανιά</a>
+        <a href="https://esper-epal-platania.blogspot.com/" target="_blank" rel="noopener noreferrer" data-i18n="footerSource">Πηγή δεδομένων: Εσπερινό ΕΠΑΛ Πλατανιά</a>
       </p>
     </div>
   </footer>

@@ -6,89 +6,281 @@
 
   const I18N = {
     el: {
-      title: "Μετεωρολογικός Σταθμός Ταυρωνίτη — Εσπερινό ΕΠΑΛ Πλατανιά",
-      h1: "Μετεωρολογικός Σταθμός Ταυρωνίτη",
-      subtitle: "Εσπερινό ΕΠΑΛ Πλατανιά",
+      pageTitle: "Μετεωρολογικός Σταθμός Ταυρωνίτη — Εσπερινό ΕΠΑΛ Πλατανιά",
+      metaDesc: "Ζωντανά μετεωρολογικά δεδομένα και ιστορικά διαγράμματα ανά ημέρα, εβδομάδα, μήνα και έτος από τον Μετεωρολογικό Σταθμό Ταυρωνίτη (Εσπερινό ΕΠΑΛ Πλατανιά).",
+      stationName: "Μετεωρολογικός Σταθμός Ταυρωνίτη",
+      schoolName: "Εσπερινό ΕΠΑΛ Πλατανιά",
+      liveStatusTitle: "Τελευταία μέτρηση σταθμού",
+      loading: "Φόρτωση...",
       refresh: "Ανανέωση",
+      refreshTitle: "Ανανέωση δεδομένων",
       langBtn: "EN",
+      langTitle: "Switch to English",
+      themeTitle: "Εναλλαγή θέματος",
+      themeAria: "Εναλλαγή φωτεινού/σκοτεινού θέματος",
+      liveHeading: "Τρέχουσες Συνθήκες",
+      liveSourceDefault: "Πηγή: Εσπερινό ΕΠΑΛ Πλατανιά (15λεπτη καταγραφή)",
+      kpiTemp: "Θερμοκρασία αέρα",
+      kpiHum: "Υγρασία αέρα",
+      kpiWind: "Άνεμος",
+      kpiPres: "Ατμοσφαιρική πίεση",
+      kpiRday: "Βροχή ημέρας",
+      kpiR5m: "Βροχή 5-λέπτου",
+      compassTitle: "Πυξίδα διεύθυνσης ανέμου",
+      compassN: "Β",
+      compassE: "Α",
+      compassS: "Ν",
+      compassW: "Δ",
+      periodToolbarAria: "Επιλογή χρονικής περιόδου",
+      periodTabsAria: "Χρονική περίοδος",
+      tabDay: "Ημέρα",
+      tabWeek: "Εβδομάδα",
+      tabMonth: "Μήνας",
+      tabYear: "Έτος",
+      prev: "◀ Προηγ.",
+      prevAria: "Προηγούμενη περίοδος",
+      next: "Επόμ. ▶",
+      nextAria: "Επόμενη περίοδος",
+      pickDayAria: "Επιλογή ημέρας",
+      pickMonthAria: "Επιλογή μήνα",
+      pickYearAria: "Επιλογή έτους",
+      todayBtn: "Σήμερα",
+      summaryAria: "Σύνοψη περιόδου",
+      sumTemp: "Θερμοκρασία (Ελάχ / Μέση / Μέγ)",
+      sumHum: "Μέση Υγρασία",
+      sumWind: "Μέγιστος Άνεμος & Επικρ. Διεύθ.",
+      sumRain: "Συνολική Βροχή",
+      sumPres: "Εύρος Πίεσης",
+      sumCount: "Καταγραφές",
+      chartjsFallback: "⚠️ Δεν ήταν δυνατή η φόρτωση της βιβλιοθήκης γραφημάτων. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο.",
+      chartsAria: "Μετεωρολογικά διαγράμματα",
+      chTemp: "Θερμοκρασία αέρα (°C)",
+      chHum: "Υγρασία αέρα (%)",
+      chWind: "Ταχύτητα ανέμου (km/h)",
+      chWindrose: "Ανεμολόγιο — Διεύθυνση ανέμου (%)",
+      subWindrose: "Κατανομή συχνότητας",
+      chPres: "Ατμοσφαιρική πίεση (hPa)",
+      chRain: "Βροχόπτωση (mm)",
+      footerAuto: "Αυτόματη συλλογή ανά 15 λεπτά",
+      footerSource: "Πηγή δεδομένων: Εσπερινό ΕΠΑΛ Πλατανιά",
+      // Dynamic texts
       updated: "Ενημέρωση",
       liveData: "Ζωντανά μετεωρολογικά δεδομένα",
       archivedData: "Αρχειοθετημένη λήψη (ανά 15')",
       dewPoint: "Σημ. δρόσου",
       today: "Σήμερα",
-      kpis: ["Θερμοκρασία", "Υγρασία", "Άνεμος", "Βαρόμετρο", "Βροχόπτωση", "Ηλιακή Ακτινοβολία"],
-      liveHeading: "Τρέχουσες Συνθήκες",
-      historyHeading: "Ιστορικό & Διαγράμματα",
-      footerSource: "Πηγή δεδομένων: Εσπερινό ΕΠΑΛ Πλατανιά",
-      periods: { day: "Ημέρα", week: "Εβδομάδα", month: "Μήνας", year: "Έτος" },
-      charts: [
-        "Θερμοκρασία (°C)",
-        "Σχετική Υγρασία (%)",
-        "Άνεμος & Ριπές (km/h)",
-        "Βαρομετρική Πίεση (hPa)",
-        "Βροχόπτωση (mm)",
-        "Ηλιακή Ακτινοβολία (W/m²)",
+      direction: "Διεύθυνση",
+      trend: "Τάση",
+      trendUp: "Ανοδική",
+      trendDown: "Καθοδική",
+      trendSteady: "Σταθερή",
+      presHigh: "Υψηλή πίεση",
+      presLow: "Χαμηλή πίεση",
+      lastRecord: "Τελευταία καταγραφή",
+      noRecentRain: "Χωρίς πρόσφατη βροχή",
+      beaufort: [
+        "Άπνοια", "Σχεδόν άπνοια", "Πολύ ασθενής", "Ασθενής", "Μέτριος",
+        "Ισχυρός", "Δυνατός", "Σφοδρός", "Θυελλώδης", "Πολύ θυελλώδης",
+        "Βίαιη θύελλα", "Έντονη θύελλα", "Τυφώνας",
       ],
+      humDry: "Ξηρή ατμόσφαιρα",
+      humComfort: "Άνετα επίπεδα",
+      humElevated: "Αυξημένη υγρασία",
+      humHigh: "Υψηλή υγρασία",
+      rainNone: "Χωρίς βροχή",
+      rainLight: "Ασθενής βροχόπτωση",
+      rainModerate: "Μέτρια βροχόπτωση",
+      rainHeavy: "Ισχυρή βροχόπτωση",
+      sub15: "15λεπτες μετρήσεις",
+      subHourly: "Ωριαίοι μέσοι όροι",
+      subDaily: "Ημερήσιες συνόψεις",
+      subMonthly: "Μηνιαίες συνόψεις",
+      subRainDay: "5-λέπτου & ημέρας",
+      subRainCum: "Αθροιστική βροχόπτωση",
+      sTemp: "Θερμοκρασία (°C)",
+      sHum: "Υγρασία (%)",
+      sWindSpeed: "Ταχύτητα (km/h)",
+      sPres: "Πίεση (hPa)",
+      sRain5m: "Βροχή 5-λέπτου (mm)",
+      sRainDayTotal: "Συνολική βροχή ημέρας (mm)",
+      sRainDaily: "Ημερήσια βροχόπτωση (mm)",
+      sRainMonthly: "Μηνιαία βροχή (mm)",
+      sMaxC: "Μέγιστη (°C)",
+      sAvgC: "Μέση (°C)",
+      sMinC: "Ελάχιστη (°C)",
+      sMaxPct: "Μέγιστη (%)",
+      sAvgPct: "Μέση (%)",
+      sMinPct: "Ελάχιστη (%)",
+      sMaxKmh: "Μέγιστος (km/h)",
+      sAvgKmh: "Μέσος (km/h)",
+      sMaxHpa: "Μέγιστη (hPa)",
+      sAvgHpa: "Μέση (hPa)",
+      sMinHpa: "Ελάχιστη (hPa)",
+      sAvgHum: "Μέση Υγρασία (%)",
+      sAvgPres: "Μέση Πίεση (hPa)",
+      sFreq: "Συχνότητα (%)",
+      axisDayMm: "Ημέρας (mm)",
+      yearLabel: "Έτος",
+      archiveNotice: "Η αυτόματη αρχειοθέτηση ξεκίνησε στις {date} και εμπλουτίζεται κάθε 15 λεπτά. Καθώς συλλέγονται νέες ημέρες, οι προβολές Εβδομάδας, Μήνα και Έτους θα γεμίζουν αυτόματα.",
+      monthNames: [
+        "Ιανουάριος", "Φεβρουάριος", "Μάρτιος", "Απρίλιος", "Μάιος", "Ιούνιος",
+        "Ιούλιος", "Αύγουστος", "Σεπτέμβριος", "Οκτώβριος", "Νοέμβριος", "Δεκέμβριος",
+      ],
+      monthShort: ["Ιαν", "Φεβ", "Μαρ", "Απρ", "Μαΐ", "Ιουν", "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε", "Δεκ"],
     },
     en: {
-      title: "Tavronitis Weather Station — Evening EPAL of Platanias",
-      h1: "Tavronitis Weather Station",
-      subtitle: "Evening Vocational High School of Platanias",
+      pageTitle: "Tavronitis Weather Station — Platanias Evening Vocational High School",
+      metaDesc: "Live weather data and historical charts by day, week, month and year from the Tavronitis Weather Station (Platanias Evening Vocational High School).",
+      stationName: "Tavronitis Weather Station",
+      schoolName: "Platanias Evening Vocational High School",
+      liveStatusTitle: "Latest station reading",
+      loading: "Loading...",
       refresh: "Refresh",
+      refreshTitle: "Refresh data",
       langBtn: "EL",
+      langTitle: "Αλλαγή σε Ελληνικά",
+      themeTitle: "Toggle theme",
+      themeAria: "Toggle light/dark theme",
+      liveHeading: "Current Conditions",
+      liveSourceDefault: "Source: Platanias Evening Vocational High School (15-minute logging)",
+      kpiTemp: "Air temperature",
+      kpiHum: "Air humidity",
+      kpiWind: "Wind",
+      kpiPres: "Atmospheric pressure",
+      kpiRday: "Daily rainfall",
+      kpiR5m: "5-minute rainfall",
+      compassTitle: "Wind direction compass",
+      compassN: "N",
+      compassE: "E",
+      compassS: "S",
+      compassW: "W",
+      periodToolbarAria: "Time period selection",
+      periodTabsAria: "Time period",
+      tabDay: "Day",
+      tabWeek: "Week",
+      tabMonth: "Month",
+      tabYear: "Year",
+      prev: "◀ Prev",
+      prevAria: "Previous period",
+      next: "Next ▶",
+      nextAria: "Next period",
+      pickDayAria: "Select day",
+      pickMonthAria: "Select month",
+      pickYearAria: "Select year",
+      todayBtn: "Today",
+      summaryAria: "Period summary",
+      sumTemp: "Temperature (Min / Avg / Max)",
+      sumHum: "Average Humidity",
+      sumWind: "Max Wind & Prevailing Dir.",
+      sumRain: "Total Rainfall",
+      sumPres: "Pressure Range",
+      sumCount: "Records",
+      chartjsFallback: "⚠️ The charts library could not be loaded. Please check your internet connection.",
+      chartsAria: "Weather charts",
+      chTemp: "Air temperature (°C)",
+      chHum: "Air humidity (%)",
+      chWind: "Wind speed (km/h)",
+      chWindrose: "Wind rose — Wind direction (%)",
+      subWindrose: "Frequency distribution",
+      chPres: "Atmospheric pressure (hPa)",
+      chRain: "Rainfall (mm)",
+      footerAuto: "Automatic collection every 15 minutes",
+      footerSource: "Data source: Platanias Evening Vocational High School",
+      // Dynamic texts
       updated: "Updated",
       liveData: "Live weather data",
-      archivedData: "Archived snapshot (15m)",
+      archivedData: "Archived reading (every 15')",
       dewPoint: "Dew point",
       today: "Today",
-      kpis: ["Temperature", "Humidity", "Wind", "Barometer", "Rainfall", "Solar Radiation"],
-      liveHeading: "Current Conditions",
-      historyHeading: "History & Charts",
-      footerSource: "Data source: Evening EPAL of Platanias",
-      periods: { day: "Day", week: "Week", month: "Month", year: "Year" },
-      charts: [
-        "Temperature (°C)",
-        "Relative Humidity (%)",
-        "Wind & Gusts (km/h)",
-        "Barometric Pressure (hPa)",
-        "Rainfall (mm)",
-        "Solar Radiation (W/m²)",
+      direction: "Direction",
+      trend: "Trend",
+      trendUp: "Rising",
+      trendDown: "Falling",
+      trendSteady: "Steady",
+      presHigh: "High pressure",
+      presLow: "Low pressure",
+      lastRecord: "Last recorded",
+      noRecentRain: "No recent rain",
+      beaufort: [
+        "Calm", "Light air", "Light breeze", "Gentle breeze", "Moderate breeze",
+        "Fresh breeze", "Strong breeze", "Near gale", "Gale", "Strong gale",
+        "Storm", "Violent storm", "Hurricane",
       ],
+      humDry: "Dry air",
+      humComfort: "Comfortable",
+      humElevated: "Elevated humidity",
+      humHigh: "High humidity",
+      rainNone: "No rain",
+      rainLight: "Light rain",
+      rainModerate: "Moderate rain",
+      rainHeavy: "Heavy rain",
+      sub15: "15-minute readings",
+      subHourly: "Hourly averages",
+      subDaily: "Daily summaries",
+      subMonthly: "Monthly summaries",
+      subRainDay: "5-minute & daily",
+      subRainCum: "Cumulative rainfall",
+      sTemp: "Temperature (°C)",
+      sHum: "Humidity (%)",
+      sWindSpeed: "Speed (km/h)",
+      sPres: "Pressure (hPa)",
+      sRain5m: "5-minute rain (mm)",
+      sRainDayTotal: "Total daily rain (mm)",
+      sRainDaily: "Daily rainfall (mm)",
+      sRainMonthly: "Monthly rainfall (mm)",
+      sMaxC: "Max (°C)",
+      sAvgC: "Avg (°C)",
+      sMinC: "Min (°C)",
+      sMaxPct: "Max (%)",
+      sAvgPct: "Avg (%)",
+      sMinPct: "Min (%)",
+      sMaxKmh: "Max (km/h)",
+      sAvgKmh: "Avg (km/h)",
+      sMaxHpa: "Max (hPa)",
+      sAvgHpa: "Avg (hPa)",
+      sMinHpa: "Min (hPa)",
+      sAvgHum: "Avg Humidity (%)",
+      sAvgPres: "Avg Pressure (hPa)",
+      sFreq: "Frequency (%)",
+      axisDayMm: "Daily (mm)",
+      yearLabel: "Year",
+      archiveNotice: "Automatic archiving started on {date} and is updated every 15 minutes. As new days are collected, the Week, Month and Year views will fill in automatically.",
+      monthNames: [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December",
+      ],
+      monthShort: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     },
   };
 
-  let currentLang = localStorage.getItem("tavronitis_lang") || "el";
+  let currentLang = localStorage.getItem("tavronitis_lang") === "en" ? "en" : "el";
+
   function tr(key) {
-    return (I18N[currentLang] && I18N[currentLang][key]) || I18N.el[key] || key;
+    const dict = I18N[currentLang] || I18N.el;
+    return dict[key] !== undefined ? dict[key] : (I18N.el[key] !== undefined ? I18N.el[key] : key);
+  }
+
+  // Greek compass letters -> English (Β=N, Α=E, Ν=S, Δ=W), e.g. ΒΒΑ -> NNE
+  const COMPASS_EL_TO_EN = { "Β": "N", "Α": "E", "Ν": "S", "Δ": "W" };
+  function dirLabel(dir) {
+    if (!dir) return dir;
+    if (currentLang !== "en") return dir;
+    return [...dir].map((ch) => COMPASS_EL_TO_EN[ch] || ch).join("");
   }
 
   function applyStaticLanguage() {
-    const dict = I18N[currentLang] || I18N.el;
     document.documentElement.lang = currentLang;
-    document.title = dict.title;
-    const h1 = document.querySelector("h1");
-    if (h1) h1.textContent = dict.h1;
-    const sub = document.querySelector(".subtitle span");
-    if (sub) sub.textContent = dict.subtitle;
-    const refLbl = document.querySelector("#btn-refresh .btn-label");
-    if (refLbl) refLbl.textContent = dict.refresh;
-    const langLbl = document.getElementById("lang-label");
-    if (langLbl) langLbl.textContent = dict.langBtn;
-    const liveH = document.getElementById("live-heading");
-    if (liveH) liveH.textContent = dict.liveHeading;
-    const histH = document.querySelectorAll(".section-header h2")[1];
-    if (histH) histH.textContent = dict.historyHeading;
-    const footA = document.querySelector("footer a");
-    if (footA) footA.textContent = dict.footerSource;
-    document.querySelectorAll(".kpi-label").forEach((el, i) => {
-      if (dict.kpis[i]) el.textContent = dict.kpis[i];
+    document.title = tr("pageTitle");
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", tr("metaDesc"));
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      el.textContent = tr(el.dataset.i18n);
     });
-    document.querySelectorAll(".period-tab").forEach((el) => {
-      const p = el.dataset.period;
-      if (p && dict.periods[p]) el.textContent = dict.periods[p];
+    document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+      el.setAttribute("title", tr(el.dataset.i18nTitle));
     });
-    document.querySelectorAll(".chart-card h3, .chart-card h2").forEach((el, i) => {
-      if (dict.charts[i]) el.textContent = dict.charts[i];
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      el.setAttribute("aria-label", tr(el.dataset.i18nAria));
     });
   }
 
@@ -100,6 +292,7 @@
     currentLang = currentLang === "el" ? "en" : "el";
     localStorage.setItem("tavronitis_lang", currentLang);
     applyStaticLanguage();
+    updateArchiveNotice();
     await renderLiveCards();
     await renderActivePeriod();
   }
@@ -115,15 +308,6 @@
     N: 0, NNE: 22.5, NE: 45, ENE: 67.5, E: 90, ESE: 112.5, SE: 135, SSE: 157.5,
     S: 180, SSW: 202.5, SW: 225, WSW: 247.5, W: 270, WNW: 292.5, NW: 315, NNW: 337.5,
   };
-
-  const MONTH_NAMES = [
-    "Ιανουάριος", "Φεβρουάριος", "Μάρτιος", "Απρίλιος", "Μάιος", "Ιούνιος",
-    "Ιούλιος", "Αύγουστος", "Σεπτέμβριος", "Οκτώβριος", "Νοέμβριος", "Δεκέμβριος",
-  ];
-  const MONTH_SHORT = [
-    "Ιαν", "Φεβ", "Μαρ", "Απρ", "Μαΐ", "Ιουν",
-    "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε", "Δεκ",
-  ];
 
   const state = {
     period: "day", // day | week | month | year
@@ -208,11 +392,7 @@
   function beaufortInfo(kmh) {
     if (kmh === null || kmh === undefined) return "--";
     const limits = [1, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103, 118];
-    const labels = [
-      "Άπνοια", "Σχεδόν άπνοια", "Πολύ ασθενής", "Ασθενής", "Μέτριος",
-      "Ισχυρός", "Δυνατός", "Σφοδρός", "Θυελλώδης", "Πολύ θυελλώδης",
-      "Βίαιη θύελλα", "Έντονη θύελλα", "Τυφώνας",
-    ];
+    const labels = tr("beaufort");
     let bf = 12;
     for (let i = 0; i < limits.length; i += 1) {
       if (kmh < limits[i]) {
@@ -225,18 +405,18 @@
 
   function humidityComfort(hum) {
     if (hum === null) return "--";
-    if (hum < 30) return "Ξηρή ατμόσφαιρα";
-    if (hum <= 65) return "Άνετα επίπεδα";
-    if (hum <= 80) return "Αυξημένη υγρασία";
-    return "Υψηλή υγρασία";
+    if (hum < 30) return tr("humDry");
+    if (hum <= 65) return tr("humComfort");
+    if (hum <= 80) return tr("humElevated");
+    return tr("humHigh");
   }
 
   function rainIntensityLabel(r5m) {
     if (r5m === null) return "--";
-    if (r5m <= 0) return "Χωρίς βροχή";
-    if (r5m < 0.25) return "Ασθενής βροχόπτωση";
-    if (r5m < 1.0) return "Μέτρια βροχόπτωση";
-    return "Ισχυρή βροχόπτωση";
+    if (r5m <= 0) return tr("rainNone");
+    if (r5m < 0.25) return tr("rainLight");
+    if (r5m < 1.0) return tr("rainModerate");
+    return tr("rainHeavy");
   }
 
   // --- CSV Parser (RFC-4180 compliant enough for Google Sheets) ---
@@ -465,7 +645,7 @@
     $("kpi-hum-comfort").textContent = humidityComfort(snap.hum);
 
     $("kpi-ws").textContent = fmtNum(snap.ws, 1);
-    $("kpi-wd-text").textContent = `Διεύθυνση: ${snap.wd || "--"}`;
+    $("kpi-wd-text").textContent = `${tr("direction")}: ${dirLabel(snap.wd) || "--"}`;
     $("kpi-beaufort").textContent = beaufortInfo(snap.ws);
     const deg = snap.wdeg ?? 0;
     $("compass-arrow").setAttribute("transform", `rotate(${deg} 32 32)`);
@@ -473,32 +653,32 @@
     $("kpi-pres").textContent = fmtNum(snap.pres, 1);
     const trendEl = $("kpi-pres-trend");
     trendEl.className = "badge badge-neutral";
-    let trendText = "Τάση: --";
+    let trendText = `${tr("trend")}: --`;
     if (todayRecs.length >= 2 && snap.pres !== null) {
       const targetTime = new Date(snap.t).getTime() - 3600 * 1000;
       const older = todayRecs.find((r) => r.pres !== null && new Date(r.t).getTime() <= targetTime) || todayRecs[0];
       if (older && older.pres !== null && older.t !== snap.t) {
         const diff = snap.pres - older.pres;
         if (diff >= 0.5) {
-          trendText = `↑ Ανοδική (+${fmtNum(diff, 1)})`;
+          trendText = `↑ ${tr("trendUp")} (+${fmtNum(diff, 1)})`;
           trendEl.className = "badge badge-up";
         } else if (diff <= -0.5) {
-          trendText = `↓ Καθοδική (${fmtNum(diff, 1)})`;
+          trendText = `↓ ${tr("trendDown")} (${fmtNum(diff, 1)})`;
           trendEl.className = "badge badge-down";
         } else {
-          trendText = "→ Σταθερή";
+          trendText = `→ ${tr("trendSteady")}`;
         }
       }
     }
     trendEl.textContent = trendText;
     $("kpi-pres-context").textContent = snap.pres !== null
-      ? (snap.pres >= 1013.25 ? "Υψηλή πίεση" : "Χαμηλή πίεση")
+      ? (snap.pres >= 1013.25 ? tr("presHigh") : tr("presLow"))
       : "--";
 
     $("kpi-rday").textContent = fmtNum(snap.rday, 2);
     $("kpi-rday-at").textContent = snap.rday_at
-      ? `Τελευταία καταγραφή: ${formatDisplayDateTime(snap.rday_at)}`
-      : "Χωρίς πρόσφατη βροχή";
+      ? `${tr("lastRecord")}: ${formatDisplayDateTime(snap.rday_at)}`
+      : tr("noRecentRain");
 
     $("kpi-r5m").textContent = fmtNum(snap.r5m, 3);
     $("kpi-rain-intensity").textContent = rainIntensityLabel(snap.r5m);
@@ -582,15 +762,15 @@
 
     return {
       mode: "day",
-      subtitle: "15λεπτες μετρήσεις",
+      subtitle: tr("sub15"),
       labels,
-      tempSeries: [{ label: "Θερμοκρασία (°C)", data: recs.map((r) => r.temp), color: "#ef4444", fill: true }],
-      humSeries: [{ label: "Υγρασία (%)", data: recs.map((r) => r.hum), color: "#0ea5e9", fill: true }],
-      windSeries: [{ label: "Ταχύτητα (km/h)", data: recs.map((r) => r.ws), color: "#10b981", fill: true }],
-      presSeries: [{ label: "Πίεση (hPa)", data: recs.map((r) => r.pres), color: "#8b5cf6", fill: false }],
+      tempSeries: [{ label: tr("sTemp"), data: recs.map((r) => r.temp), color: "#ef4444", fill: true }],
+      humSeries: [{ label: tr("sHum"), data: recs.map((r) => r.hum), color: "#0ea5e9", fill: true }],
+      windSeries: [{ label: tr("sWindSpeed"), data: recs.map((r) => r.ws), color: "#10b981", fill: true }],
+      presSeries: [{ label: tr("sPres"), data: recs.map((r) => r.pres), color: "#8b5cf6", fill: false }],
       rainLabels: labels,
-      rainBars: { label: "Βροχή 5-λέπτου (mm)", data: recs.map((r) => r.r5m) },
-      rainLine: { label: "Συνολική βροχή ημέρας (mm)", data: dayRainSeries },
+      rainBars: { label: tr("sRain5m"), data: recs.map((r) => r.r5m) },
+      rainLine: { label: tr("sRainDayTotal"), data: dayRainSeries },
       windCounts,
       summary: {
         tempMin: temps.length ? Math.min(...temps) : null,
@@ -667,14 +847,14 @@
 
     return {
       mode: "week",
-      subtitle: useHourly ? "Ωριαίοι μέσοι όροι" : "15λεπτες μετρήσεις",
+      subtitle: useHourly ? tr("subHourly") : tr("sub15"),
       labels,
-      tempSeries: [{ label: "Θερμοκρασία (°C)", data: keys.map((k) => avg(buckets.get(k), "temp")), color: "#ef4444", fill: true }],
-      humSeries: [{ label: "Υγρασία (%)", data: keys.map((k) => avg(buckets.get(k), "hum")), color: "#0ea5e9", fill: true }],
-      windSeries: [{ label: "Ταχύτητα (km/h)", data: keys.map((k) => avg(buckets.get(k), "ws")), color: "#10b981", fill: true }],
-      presSeries: [{ label: "Πίεση (hPa)", data: keys.map((k) => avg(buckets.get(k), "pres")), color: "#8b5cf6", fill: false }],
+      tempSeries: [{ label: tr("sTemp"), data: keys.map((k) => avg(buckets.get(k), "temp")), color: "#ef4444", fill: true }],
+      humSeries: [{ label: tr("sHum"), data: keys.map((k) => avg(buckets.get(k), "hum")), color: "#0ea5e9", fill: true }],
+      windSeries: [{ label: tr("sWindSpeed"), data: keys.map((k) => avg(buckets.get(k), "ws")), color: "#10b981", fill: true }],
+      presSeries: [{ label: tr("sPres"), data: keys.map((k) => avg(buckets.get(k), "pres")), color: "#8b5cf6", fill: false }],
       rainLabels,
-      rainBars: { label: "Ημερήσια βροχόπτωση (mm)", data: rainDailyVals },
+      rainBars: { label: tr("sRainDaily"), data: rainDailyVals },
       rainLine: null,
       windCounts,
       summary: {
@@ -712,29 +892,29 @@
 
     return {
       mode: "month",
-      subtitle: "Ημερήσιες συνόψεις",
+      subtitle: tr("subDaily"),
       labels,
       tempSeries: [
-        { label: "Μέγιστη (°C)", data: days.map((d) => d.temp_max), color: "#ef4444", fill: false },
-        { label: "Μέση (°C)", data: days.map((d) => d.temp_avg), color: "#f97316", fill: false },
-        { label: "Ελάχιστη (°C)", data: days.map((d) => d.temp_min), color: "#3b82f6", fill: false },
+        { label: tr("sMaxC"), data: days.map((d) => d.temp_max), color: "#ef4444", fill: false },
+        { label: tr("sAvgC"), data: days.map((d) => d.temp_avg), color: "#f97316", fill: false },
+        { label: tr("sMinC"), data: days.map((d) => d.temp_min), color: "#3b82f6", fill: false },
       ],
       humSeries: [
-        { label: "Μέγιστη (%)", data: days.map((d) => d.hum_max), color: "#0284c7", fill: false },
-        { label: "Μέση (%)", data: days.map((d) => d.hum_avg), color: "#0ea5e9", fill: true },
-        { label: "Ελάχιστη (%)", data: days.map((d) => d.hum_min), color: "#7dd3fc", fill: false },
+        { label: tr("sMaxPct"), data: days.map((d) => d.hum_max), color: "#0284c7", fill: false },
+        { label: tr("sAvgPct"), data: days.map((d) => d.hum_avg), color: "#0ea5e9", fill: true },
+        { label: tr("sMinPct"), data: days.map((d) => d.hum_min), color: "#7dd3fc", fill: false },
       ],
       windSeries: [
-        { label: "Μέγιστος (km/h)", data: days.map((d) => d.ws_max), color: "#059669", fill: false },
-        { label: "Μέσος (km/h)", data: days.map((d) => d.ws_avg), color: "#10b981", fill: true },
+        { label: tr("sMaxKmh"), data: days.map((d) => d.ws_max), color: "#059669", fill: false },
+        { label: tr("sAvgKmh"), data: days.map((d) => d.ws_avg), color: "#10b981", fill: true },
       ],
       presSeries: [
-        { label: "Μέγιστη (hPa)", data: days.map((d) => d.pres_max), color: "#7c3aed", fill: false },
-        { label: "Μέση (hPa)", data: days.map((d) => d.pres_avg), color: "#8b5cf6", fill: false },
-        { label: "Ελάχιστη (hPa)", data: days.map((d) => d.pres_min), color: "#c4b5fd", fill: false },
+        { label: tr("sMaxHpa"), data: days.map((d) => d.pres_max), color: "#7c3aed", fill: false },
+        { label: tr("sAvgHpa"), data: days.map((d) => d.pres_avg), color: "#8b5cf6", fill: false },
+        { label: tr("sMinHpa"), data: days.map((d) => d.pres_min), color: "#c4b5fd", fill: false },
       ],
       rainLabels: labels,
-      rainBars: { label: "Ημερήσια βροχή (mm)", data: days.map((d) => d.rain_total ?? 0) },
+      rainBars: { label: tr("sRainDaily"), data: days.map((d) => d.rain_total ?? 0) },
       rainLine: null,
       windCounts,
       summary: {
@@ -794,21 +974,21 @@
 
     return {
       mode: "year",
-      subtitle: "Μηνιαίες συνόψεις",
-      labels: MONTH_SHORT,
+      subtitle: tr("subMonthly"),
+      labels: tr("monthShort"),
       tempSeries: [
-        { label: "Μέγιστη (°C)", data: buckets.map((b) => maxField(b, "temp_max")), color: "#ef4444", fill: false },
-        { label: "Μέση (°C)", data: buckets.map((b) => avgField(b, "temp_avg")), color: "#f97316", fill: false },
-        { label: "Ελάχιστη (°C)", data: buckets.map((b) => minField(b, "temp_min")), color: "#3b82f6", fill: false },
+        { label: tr("sMaxC"), data: buckets.map((b) => maxField(b, "temp_max")), color: "#ef4444", fill: false },
+        { label: tr("sAvgC"), data: buckets.map((b) => avgField(b, "temp_avg")), color: "#f97316", fill: false },
+        { label: tr("sMinC"), data: buckets.map((b) => minField(b, "temp_min")), color: "#3b82f6", fill: false },
       ],
-      humSeries: [{ label: "Μέση Υγρασία (%)", data: buckets.map((b) => avgField(b, "hum_avg")), color: "#0ea5e9", fill: true }],
+      humSeries: [{ label: tr("sAvgHum"), data: buckets.map((b) => avgField(b, "hum_avg")), color: "#0ea5e9", fill: true }],
       windSeries: [
-        { label: "Μέγιστος (km/h)", data: buckets.map((b) => maxField(b, "ws_max")), color: "#059669", fill: false },
-        { label: "Μέσος (km/h)", data: buckets.map((b) => avgField(b, "ws_avg")), color: "#10b981", fill: true },
+        { label: tr("sMaxKmh"), data: buckets.map((b) => maxField(b, "ws_max")), color: "#059669", fill: false },
+        { label: tr("sAvgKmh"), data: buckets.map((b) => avgField(b, "ws_avg")), color: "#10b981", fill: true },
       ],
-      presSeries: [{ label: "Μέση Πίεση (hPa)", data: buckets.map((b) => avgField(b, "pres_avg")), color: "#8b5cf6", fill: false }],
-      rainLabels: MONTH_SHORT,
-      rainBars: { label: "Μηνιαία βροχή (mm)", data: buckets.map((b) => sumField(b, "rain_total") ?? 0) },
+      presSeries: [{ label: tr("sAvgPres"), data: buckets.map((b) => avgField(b, "pres_avg")), color: "#8b5cf6", fill: false }],
+      rainLabels: tr("monthShort"),
+      rainBars: { label: tr("sRainMonthly"), data: buckets.map((b) => sumField(b, "rain_total") ?? 0) },
       rainLine: null,
       windCounts,
       summary: {
@@ -920,7 +1100,7 @@
         beginAtZero: true,
         ticks: { color: theme.text },
         grid: { drawOnChartArea: false },
-        title: { display: true, text: "Ημέρας (mm)", color: theme.text },
+        title: { display: true, text: tr("axisDayMm"), color: theme.text },
       };
     }
 
@@ -952,10 +1132,10 @@
     state.charts.windrose = new Chart(ctx, {
       type: "polarArea",
       data: {
-        labels: dirs,
+        labels: dirs.map(dirLabel),
         datasets: [
           {
-            label: "Συχνότητα (%)",
+            label: tr("sFreq"),
             data: values,
             backgroundColor: dirs.map((_, idx) => `hsla(${155 + idx * 12}, 70%, 48%, 0.65)`),
             borderColor: dirs.map((_, idx) => `hsla(${155 + idx * 12}, 70%, 40%, 1)`),
@@ -994,7 +1174,7 @@
     $("sum-hum").textContent = s.humAvg !== null ? `${fmtNum(s.humAvg, 0)} %` : "--";
 
     const windEntries = Object.entries(dataset.windCounts || {}).sort((a, b) => b[1] - a[1]);
-    const topDir = windEntries.length ? windEntries[0][0] : "--";
+    const topDir = windEntries.length ? dirLabel(windEntries[0][0]) : "--";
     $("sum-wind").textContent = s.windMax !== null ? `${fmtNum(s.windMax, 1)} km/h (${topDir})` : "--";
     $("sum-rain").textContent = s.rainTotal !== null ? `${fmtNum(s.rainTotal, 2)} mm` : "--";
     $("sum-pres").textContent = s.presMin !== null ? `${fmtNum(s.presMin, 1)} – ${fmtNum(s.presMax, 1)} hPa` : "--";
@@ -1004,7 +1184,7 @@
     $("sub-hum").textContent = dataset.subtitle;
     $("sub-wind").textContent = dataset.subtitle;
     $("sub-pres").textContent = dataset.subtitle;
-    $("sub-rain").textContent = dataset.mode === "day" ? "5-λέπτου & ημέρας" : "Αθροιστική βροχόπτωση";
+    $("sub-rain").textContent = dataset.mode === "day" ? tr("subRainDay") : tr("subRainCum");
   }
 
   function syncToolbarInputs() {
@@ -1035,9 +1215,9 @@
       $("period-label").textContent = `${formatDisplayDate(mon)} – ${formatDisplayDate(sun)}`;
     } else if (state.period === "month") {
       const [y, m] = ymd.split("-");
-      $("period-label").textContent = `${MONTH_NAMES[Number(m) - 1]} ${y}`;
+      $("period-label").textContent = `${tr("monthNames")[Number(m) - 1]} ${y}`;
     } else {
-      $("period-label").textContent = `Έτος ${ymd.slice(0, 4)}`;
+      $("period-label").textContent = `${tr("yearLabel")} ${ymd.slice(0, 4)}`;
     }
 
     const today = todayAthensYMD();
@@ -1083,7 +1263,7 @@
     const daysCount = state.daily.length;
     if (daysCount < 2 && state.index?.first_t) {
       $("archive-notice-text").textContent =
-        `Η αυτόματη αρχειοθέτηση ξεκίνησε στις ${formatDisplayDateTime(state.index.first_t)} και εμπλουτίζεται κάθε 15 λεπτά. Καθώς συλλέγονται νέες ημέρες, οι προβολές Εβδομάδας, Μήνα και Έτους θα γεμίζουν αυτόματα.`;
+        tr("archiveNotice").replace("{date}", formatDisplayDateTime(state.index.first_t));
       notice.classList.remove("hidden");
     } else {
       notice.classList.add("hidden");
