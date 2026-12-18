@@ -142,21 +142,21 @@
     },
     {
       "date": "2026-12-18",
-      "count": 34,
+      "count": 35,
       "temp_min": 5.9,
-      "temp_avg": 6.37,
-      "temp_max": 8.3,
+      "temp_avg": 6.43,
+      "temp_max": 8.6,
       "hum_min": 66.0,
-      "hum_avg": 70.59,
+      "hum_avg": 70.46,
       "hum_max": 77.0,
-      "ws_avg": 14.38,
+      "ws_avg": 14.34,
       "ws_max": 19.0,
       "pres_min": 1023.4,
-      "pres_avg": 1023.76,
+      "pres_avg": 1023.78,
       "pres_max": 1024.4,
       "rain_total": 0.0,
       "wind_counts": {
-        "Ν": 27,
+        "Ν": 28,
         "ΝΔ": 7
       }
     }
