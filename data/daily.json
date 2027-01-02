@@ -505,21 +505,21 @@
     },
     {
       "date": "2027-01-02",
-      "count": 65,
+      "count": 66,
       "temp_min": 12.1,
-      "temp_avg": 15.22,
+      "temp_avg": 15.25,
       "temp_max": 18.1,
       "hum_min": 60.0,
-      "hum_avg": 74.03,
+      "hum_avg": 73.86,
       "hum_max": 88.0,
-      "ws_avg": 11.52,
+      "ws_avg": 11.55,
       "ws_max": 22.0,
       "pres_min": 1016.0,
-      "pres_avg": 1016.88,
+      "pres_avg": 1016.87,
       "pres_max": 1018.0,
       "rain_total": 0.25,
       "wind_counts": {
-        "ΝΔ": 22,
+        "ΝΔ": 23,
         "Ν": 42,
         "Δ": 1
       }
